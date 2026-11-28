@@ -39,9 +39,19 @@ k = 2 gives B (L₂ = ln(27/16)), k = 3 gives B' (L₃ = ln(1024/729)), k = 4 gi
 
 **What this means.** B and B' are elementary consequences of a classical method (Euler, 1748): they are not new in a deep sense, and we had not spotted the family behind them before this update. A does not fit: it has no polynomial tails of degree 2, the numerators p(n) of its convergents have large prime factors (largest: 73, 347, 6,311, 27,953, … against 3, 5, 7, 7, … for B), and no combination u·p(n) + v·q(n) with |u|, |v| ≤ 12 has only small prime factors. A is the open question. The family and its identification with Euler's continued fraction were found with the help of Claude.
 
+## A shifted: a continued fraction for log(1+√2)/√2 (Henri Cohen)
+
+On MathOverflow (28 November 2026), Henri Cohen confirmed that he does not know A, and pointed out that the now standard shift n → n + 1/2 turns A into a continued fraction for log(1+√2)/√2. With integer coefficients:
+
+| | a(n) | b(n) | Value | Status |
+| --- | --- | --- | --- | --- |
+| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | conjecture (A shifted, suggested by H. Cohen) |
+
+It agrees with the closed form to 218 digits (`verifier_formules.py`).
+
 ## Novelty checks (and their limits)
 
-- **Henri Cohen, "Parametric continued fractions for π², ζ(3), and other constants" (arXiv 2304.11727)**, the reference list of low-degree families: A, B and B' are not in it. The paper gives no explicit continued fraction for π (only a mention of parametric families) and none for log(a/b).
+- **Henri Cohen, "Parametric continued fractions for π², ζ(3), and other constants" (arXiv 2304.11727)**, the reference list of low-degree families: A, B and B' are not in it. Its author confirmed on MathOverflow (28 November 2026) that he does not know A. The paper gives no explicit continued fraction for π (only a mention of parametric families) and none for log(a/b).
 - **The Ramanujan Machine paper (Raayoni et al., Nature 2021; arXiv 1907.00205)**: not among its conjectures.
 - **LIReC, the Ramanujan Machine public database** (827 continued fractions, queried on 24 November 2026 with `search/check_lirec.py`):
   - same canonical form: A, B, B' **absent**; positive controls (their 8/π² conjecture and Apéry's ζ(3) fraction) **present**;

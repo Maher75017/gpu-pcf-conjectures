@@ -39,9 +39,19 @@ k = 2 donne B (L₂ = ln(27/16)), k = 3 donne B' (L₃ = ln(1024/729)), k = 4 do
 
 **Ce que cela veut dire.** B et B' sont des conséquences élémentaires d'une méthode classique (Euler, 1748) : elles ne sont pas nouvelles au sens profond, et nous n'avions pas repéré la famille avant cette mise à jour. A ne rentre pas dans ce cadre : pas de « queues » polynomiales de degré 2, numérateurs p(n) à grands facteurs premiers (les plus grands : 73, 347, 6 311, 27 953, … contre 3, 5, 7, 7, … pour B), et aucune combinaison u·p(n) + v·q(n) avec |u|, |v| ≤ 12 n'a que de petits facteurs premiers. A est la question ouverte. La famille et son identification avec la fraction continue d'Euler ont été trouvées avec l'aide de Claude.
 
+## A décalée : une fraction continue pour log(1+√2)/√2 (Henri Cohen)
+
+Sur MathOverflow (28 novembre 2026), Henri Cohen a confirmé qu'il ne connaît pas A, et a signalé que le décalage désormais standard n → n + 1/2 transforme A en une fraction continue pour log(1+√2)/√2. En coefficients entiers :
+
+| | a(n) | b(n) | Valeur | Statut |
+| --- | --- | --- | --- | --- |
+| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | conjecture (A décalée, suggérée par H. Cohen) |
+
+Elle coïncide avec la forme close sur 218 chiffres (`verifier_formules.py`).
+
 ## Vérifications de nouveauté (et leurs limites)
 
-- **Henri Cohen, « Parametric continued fractions for π², ζ(3), and other constants » (arXiv 2304.11727)**, la liste de référence des familles de bas degré : A, B et B' n'y figurent pas. L'article ne donne aucune fraction explicite pour π (seulement la mention de familles paramétriques) ni pour log(a/b).
+- **Henri Cohen, « Parametric continued fractions for π², ζ(3), and other constants » (arXiv 2304.11727)**, la liste de référence des familles de bas degré : A, B et B' n'y figurent pas. Son auteur a confirmé sur MathOverflow (28 novembre 2026) qu'il ne connaît pas A. L'article ne donne aucune fraction explicite pour π (seulement la mention de familles paramétriques) ni pour log(a/b).
 - **L'article de la Ramanujan Machine (Raayoni et al., Nature 2021 ; arXiv 1907.00205)** : elles ne sont pas parmi ses conjectures.
 - **LIReC, la base publique de la Ramanujan Machine** (827 fractions continues, interrogée le 24 novembre 2026 avec `search/check_lirec.py`) :
   - même forme canonique : A, B, B' **absentes** ; contrôles positifs (leur conjecture 8/π² et la fraction d'Apéry pour ζ(3)) **présents** ;
