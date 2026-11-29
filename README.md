@@ -90,6 +90,27 @@ python3 check_lirec.py                                        # database check
 ```
 Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messages are in French.
 
+## History
+
+- **24 November 2026**: A, B and B' published as version 1.0.0 ([10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589)).
+- **28 November 2026**: question posted on [MathOverflow](https://mathoverflow.net/questions/518279). Henri Cohen confirmed in a [comment](https://mathoverflow.net/questions/518279#comment1354704_518279) that he does not know A, and suggested the shift n → n + 1/2 that gives A½. B and B' proved as cases of the Euler family, with two corrections of version 1.0.0; version 1.1.0 ([10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640)). A½ added the same day.
+- **29 November 2026**: version 1.2.0 archives A½, this history and the citation below.
+
+## How to cite
+
+Maher El Hmissi, *gpu-pcf-conjectures: three continued fractions found by GPU search*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (all versions).
+
+```bibtex
+@software{elhmissi_gpu_pcf_conjectures_2026,
+  author    = {El Hmissi, Maher},
+  title     = {gpu-pcf-conjectures: three continued fractions found by GPU search},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24485588},
+  url       = {https://doi.org/10.5281/zenodo.24485588}
+}
+```
+
 ## See also
 
 [exact-exp32](https://github.com/Maher75017/exact-exp32) (correctly rounded exponentials checked on all 2^32 inputs) and [tt-erf-fp32](https://github.com/Maher75017/tt-erf-fp32) (FP32 erf for the Tenstorrent SFPU): the same approach of exhaustive search with explicit controls.

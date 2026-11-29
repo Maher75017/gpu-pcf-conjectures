@@ -70,6 +70,27 @@ Les résultats négatifs font partie du dossier : aucune formule « à la Apéry
 
 Les commandes sont dans [README.md](README.md). Les messages des scripts sont en français.
 
+## Historique
+
+- **24 novembre 2026** : A, B et B' publiées en version 1.0.0 ([10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589)).
+- **28 novembre 2026** : question posée sur [MathOverflow](https://mathoverflow.net/questions/518279). Henri Cohen a confirmé dans un [commentaire](https://mathoverflow.net/questions/518279#comment1354704_518279) qu'il ne connaît pas A, et a suggéré le décalage n → n + 1/2 qui donne A½. B et B' démontrées comme cas de la famille d'Euler, avec deux corrections de la version 1.0.0 ; version 1.1.0 ([10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640)). A½ ajoutée le même jour.
+- **29 novembre 2026** : la version 1.2.0 archive A½, cet historique et la citation ci-dessous.
+
+## Comment citer
+
+Maher El Hmissi, *gpu-pcf-conjectures: three continued fractions found by GPU search*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (toutes versions).
+
+```bibtex
+@software{elhmissi_gpu_pcf_conjectures_2026,
+  author    = {El Hmissi, Maher},
+  title     = {gpu-pcf-conjectures: three continued fractions found by GPU search},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24485588},
+  url       = {https://doi.org/10.5281/zenodo.24485588}
+}
+```
+
 ## Voir aussi
 
 [exact-exp32](https://github.com/Maher75017/exact-exp32) et [tt-erf-fp32](https://github.com/Maher75017/tt-erf-fp32) : la même approche de recherche exhaustive avec contrôles explicites.
