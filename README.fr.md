@@ -72,18 +72,22 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 
 ## Historique
 
-- **24 novembre 2026** : A, B et B' publiées en version 1.0.0 ([10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589)).
-- **28 novembre 2026** : question posée sur [MathOverflow](https://mathoverflow.net/questions/518279). Henri Cohen a confirmé dans un [commentaire](https://mathoverflow.net/questions/518279#comment1354704_518279) qu'il ne connaît pas A, et a suggéré le décalage n → n + 1/2 qui donne A½. B et B' démontrées comme cas de la famille d'Euler, avec deux corrections de la version 1.0.0 ; version 1.1.0 ([10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640)). A½ ajoutée le même jour.
-- **29 novembre 2026** : la version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)) archive A½, cet historique et la citation ci-dessous.
+- **24 novembre 2026** : version 1.0.0, les trois formules A, B et B', vérifiées à environ 220 chiffres ([10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589)).
+- **28 novembre 2026** : question posée sur [MathOverflow](https://mathoverflow.net/questions/518279).
+- **28 novembre 2026** : B et B' démontrées. Ce sont les cas k = 2 et k = 3 d'une famille infinie donnée par la fraction continue d'Euler. Deux erreurs de la version 1.0.0 sont corrigées. Version 1.1.0 ([10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640)).
+- **28 novembre 2026** : Henri Cohen écrit dans un [commentaire](https://mathoverflow.net/questions/518279#comment1354704_518279) qu'il ne connaît pas A, et suggère le décalage n → n + 1/2, qui donne A½. A½ est ajoutée au dépôt.
+- **29 novembre 2026** : version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)), avec A½, cet historique et la citation ci-dessous.
 
 ## Comment citer
 
-Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (toutes versions).
+Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (toutes versions).
+
+Pour LaTeX (BibTeX) :
 
 ```bibtex
 @software{elhmissi_gpu_pcf_conjectures_2026,
   author    = {EL HMISSI, Maher},
-  title     = {gpu-pcf-conjectures: three continued fractions found by GPU search},
+  title     = {gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24485588},
