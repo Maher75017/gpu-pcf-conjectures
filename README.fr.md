@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
-DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
+DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
 Trois fractions continues polynomiales trouvées par une recherche sur GPU. Chacune coïncide avec une forme close sur environ 220 chiffres, et aucune ne figure dans les références et la base de données que nous avons consultées.
 
@@ -74,7 +74,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 
 - **24 novembre 2026** : A, B et B' publiées en version 1.0.0 ([10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589)).
 - **28 novembre 2026** : question posée sur [MathOverflow](https://mathoverflow.net/questions/518279). Henri Cohen a confirmé dans un [commentaire](https://mathoverflow.net/questions/518279#comment1354704_518279) qu'il ne connaît pas A, et a suggéré le décalage n → n + 1/2 qui donne A½. B et B' démontrées comme cas de la famille d'Euler, avec deux corrections de la version 1.0.0 ; version 1.1.0 ([10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640)). A½ ajoutée le même jour.
-- **29 novembre 2026** : la version 1.2.0 archive A½, cet historique et la citation ci-dessous.
+- **29 novembre 2026** : la version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)) archive A½, cet historique et la citation ci-dessous.
 
 ## Comment citer
 
