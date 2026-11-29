@@ -82,20 +82,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 
 Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (toutes versions).
 
-Pour LaTeX (BibTeX) :
-
-```bibtex
-@software{elhmissi_gpu_pcf_conjectures_2026,
-  author    = {EL HMISSI, Maher},
-  title     = {gpu-pcf-conjectures: three continued fractions
-               found by GPU search (one conjecture,
-               two cases of a proved family)},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24485588},
-  url       = {https://doi.org/10.5281/zenodo.24485588}
-}
-```
+Le bouton **Cite this repository**, en haut à droite de cette page, donne la même référence aux formats APA et BibTeX.
 
 ## Voir aussi
 

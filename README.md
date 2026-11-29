@@ -102,20 +102,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 
 Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (all versions).
 
-For LaTeX (BibTeX):
-
-```bibtex
-@software{elhmissi_gpu_pcf_conjectures_2026,
-  author    = {EL HMISSI, Maher},
-  title     = {gpu-pcf-conjectures: three continued fractions
-               found by GPU search (one conjecture,
-               two cases of a proved family)},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24485588},
-  url       = {https://doi.org/10.5281/zenodo.24485588}
-}
-```
+The **Cite this repository** button, at the top right of this page, gives the same reference in APA and BibTeX formats.
 
 ## See also
 
