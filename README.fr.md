@@ -87,7 +87,9 @@ Pour LaTeX (BibTeX) :
 ```bibtex
 @software{elhmissi_gpu_pcf_conjectures_2026,
   author    = {EL HMISSI, Maher},
-  title     = {gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)},
+  title     = {gpu-pcf-conjectures: three continued fractions
+               found by GPU search (one conjecture,
+               two cases of a proved family)},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24485588},
