@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these conjectures or this code, please cite it as below."
 title: "gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)"
 authors:
-  - family-names: "El Hmissi"
+  - family-names: "EL HMISSI"
     given-names: "Maher"
 version: "1.2.0"
 doi: "10.5281/zenodo.24485588"

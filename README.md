@@ -8,7 +8,7 @@ Three polynomial continued fractions found by a GPU search, each matching a clos
 
 **Update (28 November 2026).** B and B' are now **proved**: they are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (see [below](#update-b-and-b-are-proved-an-infinite-family)). **A, for 1/(π − 3), remains a numerical conjecture**: it does not have this structure. Question on MathOverflow: [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
 
-Author: Maher El Hmissi ([Maher75017](https://github.com/Maher75017)), November 2026. Search code and analysis written with the help of Claude (Anthropic). Français : [README.fr.md](README.fr.md).
+Author: Maher EL HMISSI ([Maher75017](https://github.com/Maher75017)), November 2026. Search code and analysis written with the help of Claude (Anthropic). Français : [README.fr.md](README.fr.md).
 
 Convention (same as the Ramanujan Machine and LIReC): V = a(0) + b(1)/(a(1) + b(2)/(a(2) + b(3)/(a(3) + ...))).
 
@@ -98,11 +98,11 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 
 ## How to cite
 
-Maher El Hmissi, *gpu-pcf-conjectures: three continued fractions found by GPU search*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (all versions).
+Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (all versions).
 
 ```bibtex
 @software{elhmissi_gpu_pcf_conjectures_2026,
-  author    = {El Hmissi, Maher},
+  author    = {EL HMISSI, Maher},
   title     = {gpu-pcf-conjectures: three continued fractions found by GPU search},
   year      = {2026},
   publisher = {Zenodo},
