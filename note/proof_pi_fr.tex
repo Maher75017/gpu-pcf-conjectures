@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks,pdftitle={Demonstration d'une fraction continue pour 1/(pi-3)},pdfauthor={Maher EL HMISSI}]{hyperref}
+
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\proofname}{Démonstration}
+\newtheorem{theorem}{Théorème}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\dz}{\frac{d}{dz}}
+
+\title{Démonstration de $\displaystyle \frac{1}{\pi-3} = 7 + \cfrac{2}{31 + \cfrac{72}{69 + \cfrac{450}{121 + \cdots}}}$}
+\author{Maher EL HMISSI\\[2pt]\small Paris, France \quad GitHub : \texttt{Maher75017}}
+\date{4 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En novembre 2026, nous avons trouvé par une recherche sur carte graphique (GPU) la fraction continue polynomiale de dénominateurs partiels $a(n) = 7n^2 + 17n + 7$ et de numérateurs partiels $b(n) = 2n^2(2n-1)^2$, et nous avons conjecturé que sa valeur est $1/(\pi-3)$ (accord sur 912 décimales après 1000 termes). Nous démontrons cette conjecture. Les faits clés sont les suivants : après la normalisation $p_n \mapsto 4^n p_n/(2n+1)!$, la série génératrice des numérateurs est une fonction \emph{algébrique} explicite, et celle des dénominateurs s'en déduit par variation des constantes, avec une arc-tangente. Les deux ont en $z = 1/8$ une singularité du même type ; le rapport des deux coefficients principaux vaut exactement $\pi - 3$, et l'analyse de singularité permet de conclure. Chaque identité utilisée est soit assez courte pour être vérifiée à la main, soit une identité explicite entre fractions rationnelles ; toutes ont aussi été vérifiées par calcul formel exact.
+
+\medskip
+\noindent\emph{Ceci est la traduction française de la note originale en anglais, qui fait référence.}
+\end{abstract}
+
+\section{Le résultat}
+
+Nous écrivons une fraction continue sous la forme
+\[
+  V = a(0) + \cfrac{b(1)}{a(1) + \cfrac{b(2)}{a(2) + \cdots}}
+\]
+et nous définissons ses numérateurs et dénominateurs par $p_{-1} = 1$, $p_0 = a(0)$, $q_{-1} = 0$, $q_0 = 1$ et
+\begin{equation}\label{eq:rec}
+  y_n = a(n)\, y_{n-1} + b(n)\, y_{n-2} \qquad (n \ge 1).
+\end{equation}
+La valeur de la fraction continue est $\lim_{n\to\infty} p_n/q_n$ quand cette limite existe.
+
+\begin{theorem}\label{thm:main}
+Soit $a(n) = 7n^2 + 17n + 7$ et $b(n) = 2n^2(2n-1)^2$. Alors $p_n/q_n \to 1/(\pi - 3)$, autrement dit
+\[
+  \frac{1}{\pi-3} = 7 + \cfrac{2}{31 + \cfrac{72}{69 + \cfrac{450}{121 + \cfrac{1568}{187 + \cdots}}}} .
+\]
+Plus précisément, quand $n \to \infty$,
+\[
+  \frac{4^n\,p_n}{(2n+1)!} = \frac{6\sqrt3}{\sqrt\pi}\, 8^n n^{3/2}\bigl(1 + O(n^{-1/2})\bigr),
+  \qquad
+  \frac{4^n\,q_n}{(2n+1)!} = (\pi - 3)\,\frac{6\sqrt3}{\sqrt\pi}\, 8^n n^{3/2}\bigl(1 + O(n^{-1/2})\bigr).
+\]
+\end{theorem}
+
+Les premières valeurs sont $p_n = 7, 219, 15615, 1987965, \dots$ et $q_n = 1, 31, 2211, 281481, \dots$
+
+\section{Plan de la démonstration}
+
+La démonstration comporte cinq étapes.
+\begin{enumerate}
+\item \textbf{Normalisation.} Les nombres $\Pi_n = 4^n p_n/(2n+1)!$ et $Q_n = 4^n q_n/(2n+1)!$ vérifient une récurrence qui s'écrit, sur les séries génératrices, comme une équation différentielle d'ordre trois $L_3 Y = 0$.
+\item \textbf{Factorisation.} $L_3 = (4z+7)^{-1}(1 - \theta)\, L_2$, avec un opérateur explicite $L_2$ d'ordre deux. Comme $1 - \theta$ annule la fonction $z$, toute série entière telle que $L_2 Y = c\,z$ vérifie $L_3 Y = 0$.
+\item \textbf{Une solution algébrique.} Avec $s = \sqrt{1-8z}$, la fonction
+\[
+  H_1(z) = \frac{9 + 6s - s^2}{2 s^5}\sqrt{\frac{3-s}{1+s}}
+\]
+vérifie $L_2 H_1 = 0$, et $H_1 = \sum_n \Pi_n z^n$.
+\item \textbf{Une seconde solution, où $\pi$ apparaît.} La variation des constantes, avec la fonction de type arc-tangente $\Phi(x) = \arctan x + (7x^3+15x)/(7x^4+18x^2+3)$, donne une fonction explicite $F$ telle que $L_2 F = 4z$, et $F = \sum_n Q_n z^n$. Les constantes d'intégration sont fixées en $z = 0$, où interviennent $\arctan 1 = \pi/4$ et $\arctan(+\infty) = \pi/2$.
+\item \textbf{Analyse de singularité.} Près de $z = 1/8$, $H_1$ et $F$ se comportent comme une constante fois $(1-8z)^{-5/2}$ ; les constantes valent $\tfrac{9\sqrt3}{2}$ et $\tfrac{9\sqrt3}{2}(\pi - 3)$. Le théorème de transfert de Flajolet et Odlyzko donne alors $\Pi_n / Q_n = p_n/q_n \to 1/(\pi - 3)$.
+\end{enumerate}
+
+Partout, $\theta = z\,\dz$ et $D = \dz$.
+
+\section{Étape 1 : normalisation et équation différentielle}
+
+\begin{lemma}\label{lem:norm}
+Soit $c_n = (2n+1)!/4^n$ et, pour $n \ge 0$, $\Pi_n = p_n/c_n$ et $Q_n = q_n/c_n$. Posons $\Pi_{-1} = Q_{-1} = 0$. Alors les deux suites $y = \Pi$ et $y = Q$ vérifient, pour tout $n \ge 0$,
+\begin{equation}\label{eq:normrec}
+  n(n-1)(2n+1)\, y_n = 2(n-1)\,a(n)\, y_{n-1} + 8n^2(2n-1)\, y_{n-2},
+\end{equation}
+avec $y_{-2} = 0$, et $\Pi_0 = 7$, $\Pi_1 = 146$, $Q_0 = 1$, $Q_1 = 62/3$.
+\end{lemma}
+
+\begin{proof}
+Pour $n \ge 2$ : $c_n/c_{n-1} = n(2n+1)/2$, donc $c_n/c_{n-2} = n(n-1)(2n+1)(2n-1)/4$ et $c_{n-1}/c_{n-2} = (n-1)(2n-1)/2$. En divisant \eqref{eq:rec} par $c_{n-2}$, on obtient
+\[
+  \tfrac14 n(n-1)(2n+1)(2n-1)\,y_n = \tfrac12 a(n)(n-1)(2n-1)\,y_{n-1} + 2n^2(2n-1)^2\,y_{n-2},
+\]
+et en multipliant par $4/(2n-1)$, on obtient \eqref{eq:normrec}. Pour $n = 0$ et $n = 1$, les deux membres de \eqref{eq:normrec} sont nuls (le membre de gauche contient le facteur $n(n-1)$ ; à droite, $y_{-1} = y_{-2} = 0$, et le terme en $y_0$ contient le facteur $n - 1$ pour $n = 1$). Enfin $c_0 = 1$ et $c_1 = 3/2$, donc $\Pi_0 = 7$, $\Pi_1 = 219/(3/2) = 146$, $Q_0 = 1$ et $Q_1 = 31/(3/2) = 62/3$.
+\end{proof}
+
+Définissons l'opérateur différentiel
+\begin{equation}\label{eq:L3}
+  L_3 = \theta(\theta-1)(2\theta+1) \;-\; 2z\,\theta\,(7\theta^2 + 31\theta + 31) \;-\; 8z^2(\theta+2)^2(2\theta+3).
+\end{equation}
+
+\begin{lemma}\label{lem:L3}
+Une série entière formelle $Y = \sum_{n\ge0} y_n z^n$ vérifie $L_3 Y = 0$ si et seulement si \eqref{eq:normrec} est vraie pour tout $n \ge 0$ (avec $y_{-1} = y_{-2} = 0$). Une telle série est déterminée par $(y_0, y_1)$. En particulier, $\sum \Pi_n z^n$ et $\sum Q_n z^n$ sont les uniques séries entières solutions de $L_3 Y = 0$ avec $(y_0, y_1) = (7, 146)$ et $(1, 62/3)$.
+\end{lemma}
+
+\begin{proof}
+Pour un polynôme $f$, le coefficient de $z^n$ dans $z^k f(\theta) Y$ est $f(n-k)\, y_{n-k}$. Comme $2\theta(7\theta^2+31\theta+31) = 2((\theta+1) - 1)\, a(\theta+1)$ et $8(\theta+2)^2(2\theta+3) = 8(\theta+2)^2(2(\theta+2)-1)$, le coefficient de $z^n$ dans $L_3 Y$ est exactement la différence des deux membres de \eqref{eq:normrec}. Pour $n \ge 2$, le coefficient $n(n-1)(2n+1)$ n'est pas nul, donc $y_n$ est déterminé par $y_{n-1}$ et $y_{n-2}$. La dernière affirmation découle du lemme~\ref{lem:norm}.
+\end{proof}
+
+\section{Étape 2 : factorisation de l'opérateur}
+
+Définissons
+\begin{equation}\label{eq:L2}
+  L_2 = -7\theta(2\theta+1) + 6z(15\theta^2 + 73\theta + 73) + 24z^2(7\theta^2 + 29\theta + 28) + 32z^3(\theta+2)(2\theta+3).
+\end{equation}
+Avec $\theta = zD$ et $\theta^2 = z^2D^2 + zD$, on a $L_2 = c_2 D^2 + c_1 D + c_0$, où
+\begin{align*}
+  c_2 &= 2z^2(z+1)(4z+7)(8z-1),\\
+  c_1 &= 3z(96z^3 + 288z^2 + 176z - 7),\\
+  c_0 &= 6z(32z^2 + 112z + 73).
+\end{align*}
+
+\begin{lemma}\label{lem:fact}
+$(4z+7)\,L_3 = (1-\theta)\,L_2$.
+\end{lemma}
+
+\begin{proof}
+On utilise $(1 - \theta) z^k = z^k(1 - k - \theta)$. Alors
+\[
+  (1-\theta)L_2 = 7\theta(\theta-1)(2\theta+1) - 6z\,\theta(15\theta^2+73\theta+73) - 24z^2(\theta+1)(7\theta^2+29\theta+28) - 32z^3(\theta+2)^2(2\theta+3).
+\]
+De l'autre côté, $(4z+7)L_3 = 7L_3 + 4zL_3$, dont les coefficients sont :
+\begin{itemize}
+\item $z^0$ : $7\theta(\theta-1)(2\theta+1)$ ;
+\item $z^1$ : $-14\theta(7\theta^2+31\theta+31) + 4\theta(\theta-1)(2\theta+1) = -\theta(90\theta^2 + 438\theta + 438) = -6\theta(15\theta^2+73\theta+73)$ ;
+\item $z^2$ : $-56(\theta+2)^2(2\theta+3) - 8\theta(7\theta^2+31\theta+31) = -168\theta^3 - 864\theta^2 - 1368\theta - 672 = -24(\theta+1)(7\theta^2+29\theta+28)$ ;
+\item $z^3$ : $-32(\theta+2)^2(2\theta+3)$.
+\end{itemize}
+Les deux expressions coïncident.
+\end{proof}
+
+\begin{corollary}\label{cor:L2L3}
+Si $Y$ est analytique au voisinage de $0$ et si $L_2 Y = \lambda z$ pour une constante $\lambda$, alors $L_3 Y = 0$.
+\end{corollary}
+
+\begin{proof}
+$(1-\theta)(\lambda z) = \lambda z - \lambda z = 0$, donc $(4z+7)L_3 Y = 0$.
+\end{proof}
+
+\section{Étape 3 : une solution algébrique}
+
+\paragraph{Domaine et branches.} Soit
+\[
+  \Om = \mathbb{C} \setminus \bigl((-\infty, -1] \cup [1/8, +\infty)\bigr),
+\]
+domaine simplement connexe qui contient le disque $|z| < 1/8$ et l'intervalle $I = (0, 1/8)$. Sur $\Om$ on pose
+\[
+  s = \sqrt{1 - 8z}, \qquad r_1 = \sqrt{\frac{3-s}{1+s}},
+\]
+avec les racines carrées principales. Comme $1 - 8z \notin (-\infty, 0]$ sur $\Om$, $s$ est analytique et $\operatorname{Re} s > 0$. Si $(3-s)/(1+s) = -c$ avec $c \ge 0$, alors $s = (3+c)/(1-c)$, qui est soit un réel $\ge 3$ (et alors $z = (1-s^2)/8 \le -1$), soit de partie réelle négative ; les deux cas sont exclus sur $\Om$. Donc $r_1$ est analytique sur $\Om$ et $\operatorname{Re} r_1 > 0$. On note que $z = (1 - s^2)/8$ et que $\dz s = -4/s$.
+
+Sur l'intervalle $I$, on a $0 < s < 1$, et on utilise aussi
+\[
+  r_2 = \sqrt{\frac{3+s}{1-s}} > 0, \qquad r_1 r_2 = \sqrt{\frac{9 - s^2}{1 - s^2}} = \sqrt{\frac{1+z}{z}}.
+\]
+
+\begin{definition}
+Sur $\Om$, $H_1(z) = \dfrac{9 + 6s - s^2}{2s^5}\, r_1$. Sur $I$, $H_2(z) = \dfrac{s^2 + 6s - 9}{2s^5}\, r_2$.
+\end{definition}
+
+Formellement, $H_2$ s'obtient à partir de $H_1$ en remplaçant $s$ par $-s$.
+
+\begin{lemma}\label{lem:riccati}
+Sur $I$, $L_2 H_1 = 0$ et $L_2 H_2 = 0$. Par conséquent $L_2 H_1 = 0$ sur $\Om$.
+\end{lemma}
+
+\begin{proof}
+Si $H$ ne s'annule pas et si $u = H'/H$, alors $L_2 H = H\,\bigl(c_2(u' + u^2) + c_1 u + c_0\bigr)$. À partir de $\log H_1 = \log(9+6s-s^2) - 5\log s - \log 2 + \tfrac12\log(3-s) - \tfrac12\log(1+s)$ et de $\dz s = -4/s$, on obtient
+\[
+  u_1 = \frac{H_1'}{H_1} = \frac{4\,(3s^4 - 32s^3 + 6s^2 + 180s + 135)}{s^2(s-3)(s+1)(s^2-6s-9)} .
+\]
+En substituant $z = (1-s^2)/8$ dans $c_0, c_1, c_2$ et $u_1' = -\frac4s \frac{du_1}{ds}$, l'expression $c_2(u_1'+u_1^2) + c_1u_1 + c_0$ devient une fraction rationnelle en $s$, identiquement nulle (calcul direct ; voir la section~\ref{sec:verif}). Comme $c_0, c_1, c_2$ sont des polynômes en $z = (1-s^2)/8$, donc pairs en $s$, la même identité reste vraie quand on remplace $s$ par $-s$ ; et $u_2 = H_2'/H_2 = u_1(-s)$. Donc $L_2H_2 = 0$. La fonction $L_2 H_1$ est analytique sur le domaine connexe $\Om$ et nulle sur $I$, donc nulle sur $\Om$.
+\end{proof}
+
+\begin{lemma}[Wronskien]\label{lem:wronski}
+Sur $I$,
+\[
+  W := H_1 H_2' - H_1' H_2 = \frac{(4z+7)\, r_1 r_2}{2z(1+z)s^7} = \frac{4z+7}{2\,z^{3/2}(1+z)^{1/2}(1-8z)^{7/2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+$W = H_1H_2(u_2 - u_1)$, avec
+\[
+  H_1H_2 = -\frac{(s^2-6s-9)(s^2+6s-9)}{4s^{10}}\,r_1r_2,
+\]
+\[
+  u_2 - u_1 = \frac{64\,s^3(s^2-15)}{(s^2-9)(s^2-1)(s^2-6s-9)(s^2+6s-9)}
+\]
+(la seconde formule est un calcul direct à partir de l'expression de $u_1$). Donc $W = -16(s^2-15)\,r_1r_2/\bigl(s^7(s^2-9)(s^2-1)\bigr)$. Avec $s^2 - 15 = -2(4z+7)$, $s^2 - 9 = -8(1+z)$ et $s^2 - 1 = -8z$, on obtient $(4z+7)\,r_1r_2/(2z(1+z)s^7)$. (La formule d'Abel donne le même résultat à une constante près : $W = C\exp(-\int c_1/c_2)$ et $c_1/c_2 = \frac{3}{2z} + \frac{1}{2(z+1)} - \frac{4}{4z+7} + \frac{28}{8z-1}$.)
+\end{proof}
+
+\begin{proposition}\label{prop:H}
+$H_1$ est analytique dans $|z| < 1/8$ et $H_1(z) = \sum_{n\ge0} \Pi_n z^n$.
+\end{proposition}
+
+\begin{proof}
+$H_1$ est analytique sur $\Om \supset \{|z| < 1/8\}$. D'après le lemme~\ref{lem:riccati} et le corollaire~\ref{cor:L2L3} (avec $\lambda = 0$), $L_3 H_1 = 0$. Près de $z = 0$ : $s = 1 - 4z + O(z^2)$, donc $9 + 6s - s^2 = 14 - 16z + O(z^2)$ et $s^{-5} = 1 + 20z + O(z^2)$ ; de plus $(3-s)/(1+s) = (1+2z)/(1-2z) + O(z^2)$, donc $r_1 = 1 + 2z + O(z^2)$. Ainsi
+\[
+  H_1 = (7 - 8z)(1 + 20z)(1 + 2z) + O(z^2) = 7 + 146z + O(z^2).
+\]
+D'après le lemme~\ref{lem:L3}, $H_1 = \sum \Pi_n z^n$.
+\end{proof}
+
+\begin{remark}
+$H_1$ est algébrique de degré $4$ sur $\mathbb{Q}(z)$ :
+\begin{multline*}
+  z(1-8z)^{10} H^4 - (1+4z)(1-8z)^5(1 + 74z - 8z^2)\, H^2 \\ + (1+z)(16z^2 + 104z + 7)^2 = 0 .
+\end{multline*}
+Avec $z = (t^2-1)/(t^2+1)^2$, on a $s = (3-t^2)/(1+t^2)$, $r_1 = t$ et
+\[
+  H_1 = \frac{t(t^2+1)^3(t^4+18t^2+9)}{(3-t^2)^5},
+\]
+qui est une fraction rationnelle en $t$. Numériquement, les $\Pi_n$ sont des entiers : $7$, $146$, $2082$, $25244$, $279530$, $2920524$, \dots{} (vérifié pour $n \le 400$ ; ce fait n'est pas utilisé dans la démonstration).
+\end{remark}
+
+\section{Étape 4 : une seconde solution, où \texorpdfstring{$\pi$}{pi} apparaît}
+
+\begin{definition}
+Pour $x$ réel, soit
+\[
+  \Phi(x) = \arctan x + \frac{7x^3 + 15x}{7x^4 + 18x^2 + 3},
+\]
+et pour $w \notin (-\infty, -1]$ tel que $3w^2 + 18w + 7 \neq 0$, soit
+\[
+  E(w) = -\frac{\arctan\sqrt w}{\sqrt w} + \frac{7 + 15w}{7 + 18w + 3w^2},
+  \qquad \text{où } \frac{\arctan\sqrt w}{\sqrt w} = \sum_{k\ge0} \frac{(-w)^k}{2k+1}
+\]
+(prolongée analytiquement à $\mathbb{C} \setminus (-\infty, -1]$).
+\end{definition}
+
+Pour $x > 0$, $\arctan x - \pi/2 = -\arctan(1/x)$, donc
+\begin{equation}\label{eq:EPhi}
+  x\Bigl(\Phi(x) - \frac\pi2\Bigr) = E\!\left(\frac{1}{x^2}\right) \qquad (x > 0).
+\end{equation}
+
+\begin{lemma}\label{lem:phi}
+$\displaystyle \Phi'(x) = \frac{2(x^2-3)(7x^4 + 6x^2 - 9)}{(x^2+1)(7x^4 + 18x^2 + 3)^2}$, et sur $I$ :
+\[
+  \dz \Phi(r_1) = \frac{s^2 + 6s - 9}{2(4z+7)^2\, r_1} = -\frac{z\,H_2}{c_2 W},
+  \qquad
+  \dz \Phi(r_2) = \frac{s^2 - 6s - 9}{2(4z+7)^2\, r_2} = \frac{z\,H_1}{c_2 W}.
+\]
+\end{lemma}
+
+\begin{proof}
+La formule de $\Phi'$ est une dérivation de routine. Posons $x = r_1$, de sorte que $x^2 = (3-s)/(1+s)$. Alors
+\[
+  x^2 - 3 = \frac{-4s}{1+s},\qquad x^2 + 1 = \frac{4}{1+s},
+\]
+\[
+  7x^4 + 6x^2 - 9 = \frac{-8(s^2+6s-9)}{(1+s)^2},\qquad 7x^4 + 18x^2 + 3 = \frac{8(15 - s^2)}{(1+s)^2},
+\]
+donc $\Phi'(r_1) = s(s^2+6s-9)(1+s)^2/\bigl(4(15-s^2)^2\bigr)$. De plus $\dz r_1 = r_1 \cdot \frac{-2}{(3-s)(1+s)} \cdot \frac{-4}{s} = \frac{8r_1}{s(3-s)(1+s)}$. Avec $r_1^2 = (3-s)/(1+s)$,
+\[
+  \dz\Phi(r_1) = \frac{2(s^2+6s-9)(1+s)\,r_1}{(15-s^2)^2(3-s)} = \frac{2(s^2+6s-9)}{(15-s^2)^2\,r_1} = \frac{s^2+6s-9}{2(4z+7)^2\,r_1},
+\]
+car $15 - s^2 = 2(4z+7)$. D'autre part, $c_2 = -2z^2(1+z)(4z+7)s^2$, donc d'après le lemme~\ref{lem:wronski}, $c_2W = -z(4z+7)^2 r_1r_2/s^5$, et
+\[
+  -\frac{zH_2}{c_2W} = \frac{z\,(s^2+6s-9)\,r_2/(2s^5)}{z(4z+7)^2 r_1r_2/s^5} = \frac{s^2+6s-9}{2(4z+7)^2\,r_1}.
+\]
+Pour la seconde identité, posons $x = r_2$, de sorte que $x^2 = (3+s)/(1-s)$ : c'est la situation précédente où $s$ est remplacé par $-s$. Le calcul ci-dessus n'a utilisé que la relation entre $x^2$ et $s$ et la formule $\dz s = -4/s$ ; il donne $\Phi'(r_2) = -s(s^2-6s-9)(1-s)^2/\bigl(4(15-s^2)^2\bigr)$ et $\dz r_2 = -8r_2/\bigl(s(3+s)(1-s)\bigr)$, donc $\dz\Phi(r_2) = 2(s^2-6s-9)/\bigl((15-s^2)^2 r_2\bigr) = \frac{s^2-6s-9}{2(4z+7)^2 r_2}$. Enfin
+\[
+  \frac{zH_1}{c_2W} = \frac{z\,(9+6s-s^2)\,r_1/(2s^5)}{-z(4z+7)^2 r_1r_2/s^5} = \frac{s^2-6s-9}{2(4z+7)^2\,r_2}. \qedhere
+\]
+\end{proof}
+
+\begin{definition}
+Sur $\Om$, avec $w = (1-s)/(3+s)$, soit
+\[
+  F(z) = 4H_1(z)\Bigl(\Phi(r_1) - \frac{3+\pi}{4}\Bigr) + \frac{2(s^2 + 6s - 9)}{s^5}\, E(w).
+\]
+\end{definition}
+
+Sur $I$, on a $1/r_2^2 = w$, donc d'après \eqref{eq:EPhi}, $\frac{2(s^2+6s-9)}{s^5}E(w) = 4\cdot\frac{s^2+6s-9}{2s^5} r_2\bigl(\Phi(r_2) - \frac\pi2\bigr)$, c'est-à-dire
+\begin{equation}\label{eq:FI}
+  F = 4H_1\Bigl(\Phi(r_1) - \frac{3+\pi}{4}\Bigr) + 4H_2\Bigl(\Phi(r_2) - \frac{\pi}{2}\Bigr) \qquad\text{sur } I.
+\end{equation}
+
+\begin{lemma}\label{lem:Fanal}
+$F$ est analytique sur $\Om$.
+\end{lemma}
+
+\begin{proof}
+Les fonctions $s$ et $r_1$ sont analytiques sur $\Om$, de parties réelles positives, donc $\arctan r_1$ est analytique ($\arctan$ est analytique en dehors de $\{iy : |y| \ge 1\}$). Le dénominateur $7r_1^4 + 18r_1^2 + 3$ ne s'annule que si $r_1^2$ est un réel négatif, cas exclu. L'application $s \mapsto w = (1-s)/(3+s)$ est une homographie réelle, donc $w$ n'est réel que si $s$ est réel, c'est-à-dire pour $z \in (-1, 1/8)$, où $s \in (0, 3)$ et $w \in (-1/3, 1/3)$. Donc $w$ évite $(-\infty, -1]$ et les deux racines (réelles, négatives) $-3 \pm \tfrac23\sqrt{15}$ de $3w^2 + 18w + 7$, qui sont hors de $(-1/3, 1/3)$. Enfin $s \neq 0$ sur $\Om$.
+\end{proof}
+
+\begin{proposition}\label{prop:LF}
+$L_2 F = 4z$ sur $\Om$.
+\end{proposition}
+
+\begin{proof}
+Sur $I$, écrivons $F = \alpha H_1 + \beta H_2$ avec $\alpha = 4\Phi(r_1) - (3+\pi)$ et $\beta = 4\Phi(r_2) - 2\pi$. D'après le lemme~\ref{lem:phi}, $\alpha' = -4zH_2/(c_2W)$ et $\beta' = 4zH_1/(c_2W)$, donc
+\[
+  \alpha' H_1 + \beta' H_2 = 0, \qquad \alpha' H_1' + \beta' H_2' = \frac{4z(H_1H_2' - H_1'H_2)}{c_2 W} = \frac{4z}{c_2}.
+\]
+En dérivant la première relation, $\alpha''H_1 + \beta''H_2 = -(\alpha'H_1' + \beta'H_2')$. Donc, puisque $L_2H_1 = L_2H_2 = 0$,
+\[
+  L_2F = c_2\bigl(2(\alpha'H_1' + \beta'H_2') + \alpha''H_1 + \beta''H_2\bigr) + c_1(\alpha'H_1 + \beta'H_2) = c_2(\alpha'H_1' + \beta'H_2') = 4z .
+\]
+$L_2F$ et $4z$ sont analytiques sur $\Om$ (lemme~\ref{lem:Fanal}) et coïncident sur $I$, donc coïncident sur $\Om$.
+\end{proof}
+
+\begin{lemma}\label{lem:F0}
+$F(z) = 1 + \frac{62}{3}z + O(z^2)$ quand $z \to 0$.
+\end{lemma}
+
+\begin{proof}
+On a $\Phi(1) = \frac\pi4 + \frac{11}{14}$ et $\Phi'(1) = -\frac{1}{98}$ (lemme~\ref{lem:phi}), et $r_1 = 1 + 2z + O(z^2)$, donc $\Phi(r_1) - \frac{3+\pi}{4} = \frac{1}{28} - \frac{z}{49} + O(z^2)$ : ici $\pi$ se simplifie. Avec la proposition~\ref{prop:H},
+\[
+  4H_1\Bigl(\Phi(r_1) - \frac{3+\pi}{4}\Bigr) = 4(7 + 146z)\Bigl(\frac1{28} - \frac{z}{49}\Bigr) + O(z^2) = 1 + \frac{142}{7}z + O(z^2).
+\]
+Ensuite $E(w) = -\frac{2}{21}w + O(w^2)$ (car $\frac{\arctan\sqrt w}{\sqrt w} = 1 - \frac w3 + \dots$ et $\frac{7+15w}{7+18w+3w^2} = 1 - \frac37 w + \dots$), $w = (1-s)/(3+s) = z + O(z^2)$, et $2(s^2+6s-9)/s^5 = -4 + O(z)$. Le second terme de $F$ vaut donc $(-4)\cdot\bigl(-\frac{2}{21}\bigr)z + O(z^2) = \frac{8}{21}z + O(z^2)$. Au total, $F = 1 + \bigl(\frac{142}{7} + \frac{8}{21}\bigr)z + O(z^2) = 1 + \frac{62}{3}z + O(z^2)$.
+\end{proof}
+
+\begin{proposition}\label{prop:F}
+$F(z) = \sum_{n\ge0} Q_n z^n$ dans $|z| < 1/8$.
+\end{proposition}
+
+\begin{proof}
+$F$ est analytique dans $|z|<1/8 \subset \Om$, vérifie $L_2F = 4z$ (proposition~\ref{prop:LF}), donc $L_3F = 0$ (corollaire~\ref{cor:L2L3}), et $F = 1 + \frac{62}{3}z + \dots$ (lemme~\ref{lem:F0}). On conclut par le lemme~\ref{lem:L3}.
+\end{proof}
+
+\section{Étape 5 : comportement en \texorpdfstring{$z = 1/8$}{z = 1/8} et fin de la démonstration}
+
+\begin{lemma}\label{lem:local}
+Il existe $\delta > 0$ et des fonctions $f_P$, $f_Q$ analytiques dans $|\sigma| < \delta$ telles que, pour $z \in \Om$ proche de $1/8$,
+\[
+  H_1(z) = s^{-5} f_P(s), \qquad F(z) = s^{-5} f_Q(s), \qquad s = \sqrt{1-8z},
+\]
+avec $f_P(0) = \dfrac{9\sqrt3}{2}$ et $f_Q(0) = \dfrac{9\sqrt3}{2}\,(\pi - 3)$.
+\end{lemma}
+
+\begin{proof}
+Comme fonctions de $s$ au voisinage de $s = 0$ : $(3-s)/(1+s)$ est proche de $3$, donc $r_1 = \sqrt{(3-s)/(1+s)}$ est analytique et $r_1(0) = \sqrt3$ ; $\Phi$ est analytique au voisinage de $\sqrt3$ ; $w = (1-s)/(3+s)$ est analytique avec $w(0) = 1/3$, et $E$ est analytique au voisinage de $1/3$. Donc $f_P(s) = \frac12(9+6s-s^2)r_1$ et $f_Q(s) = 2(9+6s-s^2)r_1\bigl(\Phi(r_1) - \frac{3+\pi}{4}\bigr) + 2(s^2+6s-9)E(w)$ sont analytiques au voisinage de $0$. En $s = 0$ : $f_P(0) = \frac92\sqrt3$, et d'après \eqref{eq:EPhi} avec $x = \sqrt3$, $E(1/3) = \sqrt3\,(\Phi(\sqrt3) - \frac\pi2)$, donc
+\[
+  f_Q(0) = 18\sqrt3\Bigl(\Phi(\sqrt3) - \frac{3+\pi}{4}\Bigr) - 18\sqrt3\Bigl(\Phi(\sqrt3) - \frac\pi2\Bigr) = 18\sqrt3\cdot\frac{\pi - 3}{4} = \frac{9\sqrt3}{2}(\pi-3).
+\]
+On remarque que la valeur $\Phi(\sqrt3) = \frac\pi3 + \frac{3\sqrt3}{10}$ disparaît.
+\end{proof}
+
+\begin{proof}[Démonstration du théorème~\ref{thm:main}]
+D'après les propositions~\ref{prop:H} et~\ref{prop:F}, $H_1$ et $F$ sont les séries génératrices de $(\Pi_n)$ et de $(Q_n)$. Toutes deux sont analytiques sur $\Om$ (lemme~\ref{lem:Fanal}), qui contient un $\Delta$-domaine en $1/8$, c'est-à-dire un ensemble $\{|z| < R,\ z \neq 1/8,\ |\arg(z - 1/8)| > \varphi\}$ avec $1/8 < R < 1$ et $0 < \varphi < \pi/2$. D'après le lemme~\ref{lem:local}, dans ce domaine au voisinage de $1/8$,
+\[
+  H_1(z) = \frac{9\sqrt3}{2}(1-8z)^{-5/2} + O\bigl((1-8z)^{-2}\bigr), \qquad
+  F(z) = \frac{9\sqrt3}{2}(\pi-3)(1-8z)^{-5/2} + O\bigl((1-8z)^{-2}\bigr).
+\]
+D'après les théorèmes de transfert de Flajolet et Odlyzko \cite{FO, FS},
+\[
+  [z^n](1-8z)^{-5/2} = \frac{8^n n^{3/2}}{\Gamma(5/2)}\bigl(1 + O(1/n)\bigr)
+  \quad\text{et}\quad [z^n]\,O\bigl((1-8z)^{-2}\bigr) = O(8^n n).
+\] Comme $\frac{9\sqrt3}{2}/\Gamma(\frac52) = \frac{9\sqrt3}{2}\cdot\frac{4}{3\sqrt\pi} = \frac{6\sqrt3}{\sqrt\pi}$, on obtient les formules asymptotiques du théorème, et
+\[
+  \frac{p_n}{q_n} = \frac{\Pi_n}{Q_n} = \frac{1 + O(n^{-1/2})}{(\pi-3)(1 + O(n^{-1/2}))} \longrightarrow \frac{1}{\pi - 3}. \qedhere
+\]
+\end{proof}
+
+\section{Remarques}
+
+\paragraph{D'où vient $\pi$.} Dans \eqref{eq:FI}, les constantes $-\frac{3+\pi}{4}$ et $-\frac\pi2$ sont imposées par l'analyticité en $z = 0$, où $r_1 = 1$ et $r_2 = +\infty$ : elles compensent $\arctan 1 = \pi/4$ et $\arctan(+\infty) = \pi/2$. En $z = 1/8$, $r_1$ et $r_2$ tendent tous deux vers $\sqrt3$, les arc-tangentes se compensent et seules ces constantes subsistent. Le nombre $3$ dans $\pi - 3$ provient de $\frac{11}{14} - \frac{3}{4}$, qui fixe $F(0) = 1$.
+
+\paragraph{Pourquoi les approches précédentes ont échoué.} Pour autant que nous puissions en juger, la fraction continue n'est pas la fraction continue d'Euler d'une série à termes hypergéométriques (l'algorithme de Petkovšek, avec une partie polynomiale de degré au plus $8$, ne trouve aucune solution hypergéométrique de sa récurrence), et les numérateurs n'ont pas que de petits facteurs premiers. La structure n'apparaît qu'après la normalisation par $(2n+1)!/4^n$ : la série génératrice est alors algébrique de degré $4$, ce qu'une recherche d'expressions hypergéométriques ou de sommes binomiales ne détecte pas.
+
+\paragraph{Comment la démonstration a été trouvée.} Nous avons observé que $4^np_n/(2n+1)!$ est un entier et que les dénominateurs de $4^n(3p_n+q_n)/(2n+1)!$ divisent $\operatorname{ppcm}(1,3,5,\dots,2n+1)$ (les deux faits vérifiés pour $n \le 400$). Une recherche par algèbre linéaire d'une équation différentielle vérifiée par $\sum \Pi_nz^n$ a donné l'opérateur d'ordre deux $L_2$. Ses exposants locaux ($\{0,-\frac12\}$ en $0$, $\{0,-\frac52\}$ en $\frac18$, $\{0,\frac12\}$ en $-1$, $\{\frac32, 2\}$ à l'infini, plus une singularité apparente en $-\frac74$) sont tous des demi-entiers. Un calcul en haute précision de la constante de croissance a donné $\frac{9\sqrt3}{2}$, et une recherche de relation algébrique a donné l'équation de degré~4 de la remarque ci-dessus, d'où $H_1$. La variation des constantes a ensuite donné $F$.
+
+\paragraph{La formule décalée de Cohen.} H.~Cohen a observé que le décalage $n \mapsto n + \frac12$ donne une fraction continue pour $1/\bigl(5 - 4\sqrt2\log(1+\sqrt2)\bigr)$. Nous pensons que la même méthode permet de la démontrer ; ce n'est pas fait ici.
+
+\section{Vérification par ordinateur}\label{sec:verif}
+
+Toutes les identités ci-dessus ont aussi été vérifiées par calcul formel exact (SymPy), sans aucune étape en virgule flottante. Les scripts sont dans le dossier \path{proof/} du dépôt~\cite{repo} :
+\begin{itemize}
+\item lemme~\ref{lem:fact} : $(4z+7)L_3 = (1-\theta)L_2$, par division à droite des opérateurs (reste $0$) ;
+\item lemme~\ref{lem:riccati} : l'identité de Riccati pour $u_1$ et $u_2$, comme fractions rationnelles en $s$ ;
+\item lemme~\ref{lem:wronski} : le wronskien ;
+\item lemme~\ref{lem:phi} : $\Phi'$ et les deux identités de dérivation ;
+\item proposition~\ref{prop:LF}, par un second chemin. Il existe une fraction rationnelle explicite $R$ telle que $L_2(H_1\Phi(r_1)) = R(r_1)$ et $L_2(H_2\Phi(r_2)) = R(r_2)$. On vérifie alors que $R(r_1) + R(r_2) = z$ ;
+\item propositions~\ref{prop:H} et~\ref{prop:F} : les développements $H_1 = 7 + 146z + 2082z^2 + \dots$ et $F = 1 + \tfrac{62}{3}z + \tfrac{1474}{5}z^2 + \dots$
+\end{itemize}
+Vérifications indépendantes, qui n'utilisent ni la factorisation du lemme~\ref{lem:fact} ni la variation des constantes :
+\begin{itemize}
+\item \emph{Séries exactes.} Le développement de $H_1$ et de $F$ en séries entières à coefficients rationnels (avec $\arctan r_1 - \frac\pi4 = \arctan\frac{r_1-1}{r_1+1}$, de sorte que $\pi$ n'apparaît jamais) redonne exactement $\Pi_n$ et $Q_n$ pour $n \le 44$.
+\item \emph{Vérification directe de $L_3F = 0$.} L'application de $L_3$ à $H_1\Phi(r_1)$ dans la variable $t = r_1$, et à $H_2\Phi(r_2)$ dans la variable $\tau = r_2$, donne deux fractions rationnelles de somme nulle ; de plus $L_3H_1 = L_3H_2 = 0$.
+\item \emph{Branches.} L'intégration numérique de $L_3y = 0$ depuis $z = 0{,}05$ le long de chemins dans $\Om$ jusqu'à dix points (dont $-0{,}95$, $-0{,}9 + 0{,}3i$, $0{,}124$, $0{,}12 + 0{,}05i$, $0{,}6 - 0{,}7i$) redonne $H_1$ et $F$, calculées par les formules avec les branches principales, avec une erreur relative d'au plus $10^{-10}$.
+\item \emph{Constantes.} L'extrapolation de Richardson de $\Pi_n/(8^nn^{3/2})$ et de $Q_n/(8^nn^{3/2})$, calculés par la récurrence ($n \le 2000$) sans les formules fermées, donne $\frac{6\sqrt3}{\sqrt\pi}$ et $(\pi-3)\frac{6\sqrt3}{\sqrt\pi}$ sur 25 chiffres, et leur rapport vaut $\pi - 3$ sur 285 chiffres.
+\end{itemize}
+
+\section*{Remerciements}
+Les calculs et une partie de l'analyse ont été faits avec l'aide de Claude (Anthropic).
+
+\begin{thebibliography}{9}
+\bibitem{FO} P.~Flajolet, A.~Odlyzko, \emph{Singularity analysis of generating functions}, SIAM J.\ Discrete Math.\ \textbf{3} (1990), 216--240.
+\bibitem{FS} P.~Flajolet, R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009, chapitre VI.
+\bibitem{ince} E.~L.~Ince, \emph{Ordinary Differential Equations}, Longmans, Green and Co., 1926 (variation des constantes, prolongement analytique des solutions d'équations linéaires).
+\bibitem{lw} L.~Lorentzen, H.~Waadeland, \emph{Continued Fractions with Applications}, North-Holland, 1992.
+\bibitem{note} M.~EL HMISSI, \emph{A polynomial continued fraction conjectured to converge to $1/(\pi-3)$}, note, Zenodo, 2026, doi:10.5281/zenodo.24839169.
+\bibitem{repo} M.~EL HMISSI, \emph{gpu-pcf-conjectures: three continued fractions found by GPU search}, Zenodo, 2026, doi:10.5281/zenodo.24485588 (toutes versions).
+\bibitem{cohen} H.~Cohen, \emph{Parametric continued fractions for $\pi^2$, $\zeta(3)$, and other constants}, arXiv:2304.11727 (2023).
+\end{thebibliography}
+
+\end{document}

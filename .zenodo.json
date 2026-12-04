@@ -1,7 +1,7 @@
 {
-  "title": "gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)",
+  "title": "gpu-pcf-conjectures: three continued fractions found by GPU search, all three proved",
   "upload_type": "software",
-  "description": "Three polynomial continued fractions found by a GPU search (RTX 5090), matching 1/(π−3), 2/ln(27/16) and 3/ln(1024/729) to about 220 digits. Version 1.1.0: the last two are proved. They are the cases k = 2, 3 of an infinite family given by Euler's continued fraction of the series Σ 1/(m(2m−1)k^(2m−1)), with value k/((k−1)ln(k−1)+(k+1)ln(k+1)−2k ln k), checked to about 128 digits for integer and real k and in exact arithmetic. The first, for 1/(π−3), remains a numerical conjecture and does not have this structure; it is not in Cohen (arXiv 2304.11727), the Ramanujan Machine paper (Nature 2021) or the public LIReC database (827 entries, checked 24 November 2026). Includes the search code, positive and negative controls, negative results and two corrections of version 1.0.0. Version 1.2.0 adds A½, the n → n+1/2 shift of the first formula suggested by Henri Cohen on MathOverflow (a continued fraction for log(1+√2)/√2, 218 digits), records that he confirmed he does not know the first formula, and adds a history and citation section. Version 1.3.0 adds a short note in PDF on the first formula (note/EL_HMISSI_conjecture_pi_note.pdf): statement, agreement to 912 digits after 1,000 terms, novelty checks and the proved family. Version 1.3.1 adds a French version of the note (note/EL_HMISSI_conjecture_pi_note_fr.pdf).",
+  "description": "Three polynomial continued fractions found by a GPU search (RTX 5090), matching 1/(π−3), 2/ln(27/16) and 3/ln(1024/729) to about 220 digits. Version 1.1.0: the last two are proved. They are the cases k = 2, 3 of an infinite family given by Euler's continued fraction of the series Σ 1/(m(2m−1)k^(2m−1)), with value k/((k−1)ln(k−1)+(k+1)ln(k+1)−2k ln k), checked to about 128 digits for integer and real k and in exact arithmetic. The first, for 1/(π−3), remains a numerical conjecture and does not have this structure; it is not in Cohen (arXiv 2304.11727), the Ramanujan Machine paper (Nature 2021) or the public LIReC database (827 entries, checked 24 November 2026). Includes the search code, positive and negative controls, negative results and two corrections of version 1.0.0. Version 1.2.0 adds A½, the n → n+1/2 shift of the first formula suggested by Henri Cohen on MathOverflow (a continued fraction for log(1+√2)/√2, 218 digits), records that he confirmed he does not know the first formula, and adds a history and citation section. Version 1.3.0 adds a short note in PDF on the first formula (note/EL_HMISSI_conjecture_pi_note.pdf): statement, agreement to 912 digits after 1,000 terms, novelty checks and the proved family. Version 1.3.1 adds a French version of the note (note/EL_HMISSI_conjecture_pi_note_fr.pdf). Version 2.0.0 proves the first formula, 1/(π−3) = 7 + 2/(31 + 72/(69 + …)): after the normalisation 4^n p(n)/(2n+1)!, the generating function of the numerators is algebraic, that of the denominators follows by variation of constants with an arctangent, and singularity analysis at z = 1/8 gives the limit (note/EL_HMISSI_proof_pi.pdf, French version note/EL_HMISSI_proof_pi_fr.pdf, exact checks in proof/).",
   "creators": [
     {
       "name": "EL HMISSI, Maher"
@@ -14,7 +14,9 @@
     "Ramanujan Machine",
     "conjectures",
     "GPU",
-    "PSLQ"
+    "PSLQ",
+    "pi",
+    "singularity analysis"
   ],
-  "version": "1.3.1"
+  "version": "2.0.0"
 }

@@ -4,11 +4,13 @@
 
 DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
-Three polynomial continued fractions found by a GPU search, each matching a closed form to about 220 digits, and not found in the references and database we checked.
+**A is proved (4 December 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) is now a theorem: see [Proof of A](#proof-of-a-4-december-2026).
 
-**Update (28 November 2026).** B and B' are now **proved**: they are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (see [below](#update-b-and-b-are-proved-an-infinite-family)). **A, for 1/(π − 3), remains a numerical conjecture**: it does not have this structure. Question on MathOverflow: [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
+Three polynomial continued fractions found by a GPU search, each matching a closed form to about 220 digits, and not found in the references and database we checked. All three are now proved.
 
-**Note (4 December 2026).** A short note on A (statement, evidence to 912 digits after 1,000 terms, novelty checks, the proved family behind B and B'): [note/EL_HMISSI_conjecture_pi_note.pdf](note/EL_HMISSI_conjecture_pi_note.pdf), LaTeX source in [note/note_pi.tex](note/note_pi.tex). French version: [note/EL_HMISSI_conjecture_pi_note_fr.pdf](note/EL_HMISSI_conjecture_pi_note_fr.pdf) ([note/note_pi_fr.tex](note/note_pi_fr.tex)).
+**Update (28 November 2026).** B and B' are now **proved**: they are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (see [below](#update-b-and-b-are-proved-an-infinite-family)). A, for 1/(π − 3), does not have this structure; it was proved on 4 December 2026 by another method (see [below](#proof-of-a-4-december-2026)). Question on MathOverflow: [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
+
+**Note on the conjecture (4 December 2026, before the proof).** A short note on A (statement, evidence to 912 digits after 1,000 terms, novelty checks, the proved family behind B and B'): [note/EL_HMISSI_conjecture_pi_note.pdf](note/EL_HMISSI_conjecture_pi_note.pdf), LaTeX source in [note/note_pi.tex](note/note_pi.tex). French version: [note/EL_HMISSI_conjecture_pi_note_fr.pdf](note/EL_HMISSI_conjecture_pi_note_fr.pdf) ([note/note_pi_fr.tex](note/note_pi_fr.tex)).
 
 Author: Maher EL HMISSI ([Maher75017](https://github.com/Maher75017)), November 2026. Search code and analysis written with the help of Claude (Anthropic). Français : [README.fr.md](README.fr.md).
 
@@ -18,13 +20,34 @@ Convention (same as the Ramanujan Machine and LIReC): V = a(0) + b(1)/(a(1) + b(
 
 | | a(n) | b(n) | Value | Status |
 | --- | --- | --- | --- | --- |
-| **A** | 7n² + 17n + 7 | 2n²(2n − 1)² | 1 / (π − 3) | conjecture |
+| **A** | 7n² + 17n + 7 | 2n²(2n − 1)² | 1 / (π − 3) | proved (4 December 2026) |
 | **B** | 10n² + 11n + 4 | −4n²(2n − 1)² | 2 / (3 ln 3 − 4 ln 2) = 2 / ln(27/16) | proved (family, k = 2) |
 | **B'** | 20n² + 26n + 9 | −9n²(2n − 1)² | 3 / (10 ln 2 − 6 ln 3) = 3 / ln(1024/729) | proved (family, k = 3) |
 
 `python3 verifier_formules.py` (needs `mpmath`) evaluates each fraction with exact integers to 1,500 and 3,000 terms: all three agree with the closed form to 219–220 digits, and the two depths agree with each other.
 
 **Correction.** We first wrote that none of them is a classical series in disguise, because the denominators q(n) of the convergents have large prime factors. That test was incomplete: for B and B' it is the numerators p(n) that have only small prime factors, the signature of Euler's continued fraction of a series, and this is how they are proved below. For A, both p(n) and q(n) have large prime factors (p(3) = 3² · 5 · 7 · 6,311; q(3) = 3 · 93,827).
+
+## Proof of A (4 December 2026)
+
+A is proved: p(n)/q(n) → 1/(π − 3). Proof: [note/EL_HMISSI_proof_pi.pdf](note/EL_HMISSI_proof_pi.pdf) (9 pages, LaTeX source [note/proof_pi.tex](note/proof_pi.tex)); French version: [note/EL_HMISSI_proof_pi_fr.pdf](note/EL_HMISSI_proof_pi_fr.pdf) ([note/proof_pi_fr.tex](note/proof_pi_fr.tex)).
+
+The proof has five steps (θ = z d/dz):
+
+1. Π(n) = 4ⁿ p(n)/(2n + 1)! and Q(n) = 4ⁿ q(n)/(2n + 1)! satisfy a recurrence that is a third-order differential equation L₃Y = 0 for their generating functions.
+2. L₃ factors: (4z + 7) L₃ = (1 − θ) L₂, with L₂ of order 2.
+3. With s = √(1 − 8z), the generating function of Π(n) is the algebraic function (9 + 6s − s²)/(2s⁵) · √((3 − s)/(1 + s)).
+4. The generating function of Q(n) follows by variation of constants, with Φ(x) = arctan x + (7x³ + 15x)/(7x⁴ + 18x² + 3). π enters through arctan 1 = π/4 and arctan(+∞) = π/2 at z = 0.
+5. Near z = 1/8 both behave like a constant times (1 − 8z)^(−5/2), with constants 9√3/2 and (9√3/2)(π − 3). Singularity analysis (Flajolet–Odlyzko) gives p(n)/q(n) → 1/(π − 3).
+
+The checks are in [proof/](proof/):
+
+- `check_identities.py`: every identity of the note, in exact arithmetic (SymPy);
+- `check_series.py`: the closed forms reproduce Π(n) and Q(n) exactly for n ≤ 44, without any differential equation;
+- `check_direct_L3.py`: L₃F = 0 directly, without the factorisation;
+- `check_numerics.py`: branches (numerical integration) and the two constants, computed from the sequences alone (needs scipy).
+
+Observed but not needed for the proof: Π(n) = 7, 146, 2082, 25244, … are integers (checked for n ≤ 400). The computations and part of the analysis were done with the help of Claude (Anthropic).
 
 ## Update: B and B' are proved (an infinite family)
 
@@ -39,7 +62,7 @@ k = 2 gives B (L₂ = ln(27/16)), k = 3 gives B' (L₃ = ln(1024/729)), k = 4 gi
 
 `python3 verifier_famille.py` (< 1 s) checks the value to about 128 digits for k = 2 … 100 and for k = 5/2, √2 and π, the Euler structure in exact arithmetic for k = 2 … 20 and n ≤ 200, and the series.
 
-**What this means.** B and B' are elementary consequences of a classical method (Euler, 1748): they are not new in a deep sense, and we had not spotted the family behind them before this update. A does not fit: it has no polynomial tails of degree 2, the numerators p(n) of its convergents have large prime factors (largest: 73, 347, 6,311, 27,953, … against 3, 5, 7, 7, … for B), and no combination u·p(n) + v·q(n) with |u|, |v| ≤ 12 has only small prime factors. A is the open question. The family and its identification with Euler's continued fraction were found with the help of Claude.
+**What this means.** B and B' are elementary consequences of a classical method (Euler, 1748): they are not new in a deep sense, and we had not spotted the family behind them before this update. A does not fit: it has no polynomial tails of degree 2, the numerators p(n) of its convergents have large prime factors (largest: 73, 347, 6,311, 27,953, … against 3, 5, 7, 7, … for B), and no combination u·p(n) + v·q(n) with |u|, |v| ≤ 12 has only small prime factors. A was the open question; it is proved by another method (see [Proof of A](#proof-of-a-4-december-2026)). The family and its identification with Euler's continued fraction were found with the help of Claude.
 
 ## A shifted: a continued fraction for log(1+√2)/√2 (Henri Cohen)
 
@@ -47,7 +70,7 @@ On MathOverflow (28 November 2026), Henri Cohen confirmed that he does not know 
 
 | | a(n) | b(n) | Value | Status |
 | --- | --- | --- | --- | --- |
-| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | conjecture (A shifted, suggested by H. Cohen) |
+| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | conjecture (A shifted, suggested by H. Cohen); the method of the proof of A should apply, not done yet |
 
 It agrees with the closed form to 218 digits (`verifier_formules.py`).
 
@@ -60,7 +83,7 @@ It agrees with the closed form to 218 digits (`verifier_formules.py`).
   - any stored fraction whose limit is (p + qV)/(r + sV), integers up to 1,000: **none** for B and B'. For A, 24 stored fractions qualify, but only because they are other formulas for π and 1/(π − 3) is a Möbius transform of π.
 - LIReC canonical forms (top, bottom): A `[[8,-8,2,0,0],[49,140,79,-30,-21]]`; B `[[-16,16,-4,0,0],[100,20,-29,-3,12]]`; B' `[[-36,36,-9,0,0],[400,240,-124,-48,27]]`.
 
-**Limits.** The public LIReC database is a selection, and the literature on continued fractions is large. Absence from these sources is evidence, not proof, that the formulas are new. Corrections and references are welcome. Update: B and B' were later proved through Euler's continued fraction (see above); no proof is known to us for A.
+**Limits.** The public LIReC database is a selection, and the literature on continued fractions is large. Absence from these sources is evidence, not proof, that the formulas are new. Corrections and references are welcome. Update: B and B' were later proved through Euler's continued fraction (see above); A was proved on 4 December 2026 (see above).
 
 ## How they were found
 
@@ -82,6 +105,12 @@ Negative results are part of the record: no "Apéry-like" balanced degree-5 form
 ```sh
 python3 verifier_formules.py                                  # the three formulas, ~1 s
 python3 verifier_famille.py                                   # the family behind B and B', < 1 s
+cd proof
+python3 check_identities.py      # exact identities of the proof (SymPy), minutes
+python3 check_series.py          # exact series, n <= 44
+python3 check_direct_L3.py       # L3 F = 0 directly
+python3 check_numerics.py        # branches and constants (scipy, mpmath)
+cd ..
 cd search
 nvcc -O3 -arch=native -o cf cf.cu && ./cf && python3 verif.py hits.txt   # run 1 (GPU)
 python3 combi.py 10 20 10 8                                   # run 5 (multi-core CPU)
@@ -101,10 +130,11 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **29 November 2026**: version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)), with A½, this history and the citation below.
 - **4 December 2026**: version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), with a short note in PDF on A ([note/](note/)).
 - **4 December 2026**: version 1.3.1 ([10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622)), with a French version of the note.
+- **4 December 2026**: A proved. Version 2.0.0, with the proof in English and French ([note/](note/)) and its checks ([proof/](proof/)).
 
 ## How to cite
 
-Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search (one conjecture, two cases of a proved family)*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (all versions).
+Maher EL HMISSI, *gpu-pcf-conjectures: three continued fractions found by GPU search, all three proved*, Zenodo, 2026, [doi:10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588) (all versions).
 
 The **Cite this repository** button, at the top right of this page, gives the same reference in APA and BibTeX formats.
 
