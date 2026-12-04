@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks,pdftitle={Une fraction continue polynomiale conjecturalement egale a 1/(pi-3)},pdfauthor={Maher EL HMISSI}]{hyperref}
+
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\proofname}{Démonstration}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{theorem}{Théorème}
+
+\title{Une fraction continue polynomiale conjecturalement égale à $1/(\pi-3)$}
+\author{Maher EL HMISSI\\[2pt]\small Paris, France \quad GitHub : \texttt{Maher75017}}
+\date{4 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Nous présentons une fraction continue polynomiale, dont les numérateurs partiels sont de degré~4 et les dénominateurs partiels de degré~2, trouvée par une recherche exhaustive sur carte graphique (GPU). Sa valeur coïncide avec $1/(\pi-3)$ sur 912 décimales après 1000 termes. À notre connaissance, elle est nouvelle : elle est absente des références et des bases de données que nous avons consultées, et H.~Cohen, auteur d'une vaste collection de fractions continues polynomiales, a déclaré publiquement ne pas la connaître. Nous donnons les preuves numériques, une forme décalée pour $\log(1+\sqrt2)/\sqrt2$ signalée par Cohen, les vérifications effectuées et leurs limites, ainsi que deux formules compagnes issues des mêmes recherches, dont nous démontrons qu'elles sont des cas d'une famille infinie provenant de la fraction continue d'Euler. Aucune démonstration de la conjecture principale ne nous est connue.
+
+\medskip
+\noindent\emph{Ceci est la traduction française de la note originale en anglais~\cite{note-en}.}
+\end{abstract}
+
+\section{Énoncé}
+
+Nous écrivons une fraction continue sous la forme
+\[
+  V = a(0) + \cfrac{b(1)}{a(1) + \cfrac{b(2)}{a(2) + \cfrac{b(3)}{a(3) + \cdots}}}
+\]
+(la convention du projet Ramanujan Machine~\cite{raayoni}). Ses réduites sont $p_n/q_n$, avec
+$p_{-1}=1$, $p_0=a(0)$, $q_{-1}=0$, $q_0=1$, et
+$p_n = a(n)\,p_{n-1} + b(n)\,p_{n-2}$, $q_n = a(n)\,q_{n-1} + b(n)\,q_{n-2}$ pour $n\ge1$.
+
+\begin{conjecture}\label{conj:A}
+Avec $a(n) = 7n^2 + 17n + 7$ et $b(n) = 2n^2(2n-1)^2$,
+\[
+  \frac{1}{\pi-3} = 7 + \cfrac{2}{31 + \cfrac{72}{69 + \cfrac{450}{121 + \cfrac{1568}{187 + \cdots}}}}
+\]
+ou, de façon équivalente, $\pi = 3 + 1/V$.
+\end{conjecture}
+
+\section{Preuves numériques}
+
+Toutes les réduites ont été calculées en arithmétique entière exacte ; seule la division finale a été faite en virgule flottante, avec 1200 chiffres significatifs.
+
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$n$ & chiffres exacts de $p_n/q_n$ par rapport à $1/(\pi-3)$ \\
+\midrule
+10 & 12 \\
+100 & 96 \\
+400 & 369 \\
+1000 & 912 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La fraction gagne environ $0{,}9$ chiffre par terme. Cela correspond à la croissance de la récurrence : $a(n)\sim 7n^2$ et $b(n)\sim 8n^4$, donc l'équation caractéristique $t^2 - 7t - 8 = 0$ a pour racines $8$ et $-1$, et l'erreur des réduites décroît à peu près comme $8^{-n}$ ($\log_{10} 8 \approx 0{,}903$).
+
+Les premières réduites sont
+\[
+  p_n = 7,\ 219,\ 15615,\ 1987965,\ 396233775,\ \dots \qquad
+  q_n = 1,\ 31,\ 2211,\ 281481,\ 56103795,\ \dots
+\]
+pour $n = 0, 1, 2, \dots$ Aucune des deux suites n'était dans l'OEIS le 4 décembre 2026. Le développement décimal de $1/(\pi-3) = 7{,}0625133059310457697\ldots$ est la suite \href{https://oeis.org/A365350}{A365350}.
+
+\section{Une forme décalée (H. Cohen)}
+
+Sur MathOverflow~\cite{mo}, H.~Cohen a signalé que le décalage désormais classique $n \to n + \tfrac12$ transforme la conjecture~\ref{conj:A} en une fraction continue pour $\log(1+\sqrt2)/\sqrt2$. Avec des coefficients entiers :
+
+\begin{conjecture}[signalée par H. Cohen]
+Avec $a(n) = 28n^2 + 96n + 69$ et $b(n) = 32n^2(2n+1)^2$, la fraction continue converge vers
+\[
+  \frac{1}{5 - 4\sqrt2\,\log(1+\sqrt2)} .
+\]
+\end{conjecture}
+
+Après 1000 termes, l'accord est de 910 chiffres.
+
+\section{Comment elle a été trouvée}
+
+La recherche a énuméré les fractions continues polynomiales avec $a(n)$ de degré au plus~3 et huit formes de $b(n)$ : 6\,933\,454\,848 fractions, comparées à 20 constantes sur une RTX~5090 en 36,8~secondes. La conjecture~\ref{conj:A} est apparue pour la première fois à cette occasion, parmi des formules par ailleurs connues (Apéry, Ramanujan Machine, Zagier, copies remises à l'échelle). Une seconde recherche, indépendante, l'a retrouvée : 168\,001 fractions continues de degré~2, dont les limites ont été testées contre des paires de constantes avec PSLQ.
+
+Chaque recherche comportait deux contrôles.
+\begin{itemize}
+\item \emph{Contrôles positifs :} des formules connues placées dans l'espace de recherche, par exemple celle d'Apéry
+\[6/\zeta(3) = 5 - 1^6/(117 - 2^6/(535 - \cdots)),\]
+ont toujours été retrouvées.
+\item \emph{Contrôles négatifs :} des constantes aléatoires placées dans la même table d'identification n'ont jamais été confirmées.
+\end{itemize}
+Une coïncidence sur 10 chiffres n'était retenue qu'après un recalcul en entiers exacts concordant sur au moins 50 chiffres, et la vérification finale a utilisé plus de 200 chiffres.
+
+\section{Vérifications de nouveauté et leurs limites}
+
+\begin{itemize}
+\item \textbf{Les familles paramétriques de Cohen}~\cite{cohen}, la liste de référence des familles de bas degré pour $\pi^2$, $\zeta(3)$ et des constantes voisines : la conjecture~\ref{conj:A} n'y figure pas. Son auteur a confirmé sur MathOverflow (28 novembre 2026) qu'il ne la connaît pas~\cite{mo}.
+\item \textbf{L'article du Ramanujan Machine}~\cite{raayoni} : la conjecture~\ref{conj:A} ne fait pas partie de ses conjectures.
+\item \textbf{LIReC}~\cite{lirec}, la base de données publique du projet Ramanujan Machine (827 fractions continues, interrogée le 24 novembre 2026) : la forme canonique de la conjecture~\ref{conj:A},
+\[\texttt{[[8,-8,2,0,0],[49,140,79,-30,-21]]},\]
+en est absente. Dans la même requête, les contrôles positifs (leur conjecture pour $8/\pi^2$ et la fraction d'Apéry pour $\zeta(3)$) ont été retrouvés.
+\item \textbf{OEIS} : les suites $p_n$ et $q_n$ ci-dessus en sont absentes.
+\end{itemize}
+Ces sources ne sont qu'une sélection, et la littérature sur les fractions continues est vaste. L'absence dans ces sources est un indice, pas une preuve, de la nouveauté de la formule. Toute référence est la bienvenue.
+
+\section{Ce que la conjecture 1 n'est pas}
+
+Les deux formules compagnes de la section~\ref{sec:family} sont des fractions continues d'Euler de séries. Pour elles, les numérateurs $p_n$ se décomposent en petits nombres premiers : les plus grands facteurs premiers sont $3, 5, 7, 7, 11, 13, \ldots$ pour $k=2$.
+
+La conjecture~\ref{conj:A} n'a pas cette signature :
+\begin{itemize}
+\item les plus grands facteurs premiers de ses $p_n$ sont $73, 347, 6311, 27953, \ldots$ (par exemple $p_3 = 3^2\cdot5\cdot7\cdot6311$ et $q_3 = 3\cdot93827$) ;
+\item aucune combinaison $u\,p_n + v\,q_n$ avec $|u|, |v| \le 12$ n'a que de petits facteurs premiers.
+\end{itemize}
+Elle ne provient donc pas de la fraction continue d'Euler d'une série à rapport de termes simple, du moins pas de cette manière directe.
+
+\section{Deux formules compagnes, démontrées}\label{sec:family}
+
+Les mêmes recherches ont produit deux autres fractions continues,
+\[
+  \frac{2}{\log(27/16)} \quad\text{avec } a(n) = 10n^2 + 11n + 4,\ b(n) = -4n^2(2n-1)^2,
+\]
+\[
+  \frac{3}{\log(1024/729)} \quad\text{avec } a(n) = 20n^2 + 26n + 9,\ b(n) = -9n^2(2n-1)^2 .
+\]
+Ce sont les cas $k=2$ et $k=3$ de la famille suivante.
+
+\begin{theorem}
+Pour tout réel $k>1$, la fraction continue avec
+\[
+  a(n) = 2(k^2+1)n^2 + (3k^2-1)n + k^2, \qquad b(n) = -k^2 n^2 (2n-1)^2
+\]
+converge vers $k/L_k$, où
+\[
+  L_k = (k-1)\log(k-1) + (k+1)\log(k+1) - 2k\log k = \sum_{m\ge1} \frac{1}{m(2m-1)\,k^{2m-1}} .
+\]
+\end{theorem}
+
+\begin{proof}[Esquisse]
+Les termes $t_m = 1/(m(2m-1)k^{2m-1})$ de la série ont pour rapport
+\[
+  r_m = \frac{t_{m+1}}{t_m} = \frac{m(2m-1)}{k^2(m+1)(2m+1)} .
+\]
+La fraction continue d'Euler pour une série~\cite{euler} donne
+\[
+  S = \cfrac{t_1}{1 - \cfrac{r_1}{1 + r_1 - \cfrac{r_2}{1 + r_2 - \cdots}}}
+\]
+avec $t_1 = 1/k$, donc $V = k/S = k^2\bigl(1 - r_1/(1 + r_1 - \cdots)\bigr)$. La transformation d'équivalence~\cite{lw} avec $c_n = k^2(n+1)(2n+1)$ donne
+\[
+  a(n) = c_n(1+r_n), \qquad b(n) = -r_n\,c_{n-1}\,c_n, \qquad a(0) = c_0 = k^2,
+\]
+qui sont les polynômes ci-dessus. La série converge pour $k>1$, et la fraction continue gagne environ $\log_{10}(k^2)$ chiffres par terme.
+\end{proof}
+
+Ces deux formules sont des conséquences élémentaires d'une méthode classique : nous ne les considérons donc pas comme nouvelles au sens profond. Nous les incluons parce qu'elles proviennent des mêmes recherches et montrent ce que la conjecture~\ref{conj:A} n'est pas.
+
+Plusieurs conjectures du Ramanujan Machine ont depuis été démontrées, parfois automatiquement~\cite{dbz}. Nous espérons que la conjecture~\ref{conj:A} le sera aussi.
+
+\section*{Données et code}
+
+Le code de recherche, les contrôles et les scripts de vérification se trouvent dans le dépôt~\cite{repo}. Le script \path{verifier_formules.py} vérifie les formules, et \path{verifier_famille.py} vérifie la famille.
+
+\section*{Remerciements}
+
+Nous remercions Henri Cohen pour son commentaire sur MathOverflow et pour la forme décalée. Le code de recherche et une partie de l'analyse ont été écrits avec l'aide de Claude (Anthropic). Chaque affirmation numérique de cette note a été recalculée en arithmétique entière exacte.
+
+\begin{thebibliography}{9}
+\bibitem{note-en} M.~EL HMISSI, \emph{A polynomial continued fraction conjectured to converge to $1/(\pi-3)$}, note, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24839169}{doi:10.5281/zenodo.24839169}.
+\bibitem{raayoni} G.~Raayoni, S.~Gottlieb, Y.~Manor, G.~Pisha, Y.~Harris, U.~Mendlovic, D.~Haviv, Y.~Hadad, I.~Kaminer, \emph{Generating conjectures on fundamental constants with the Ramanujan Machine}, Nature \textbf{590} (2021), 67--73. arXiv:1907.00205.
+\bibitem{cohen} H.~Cohen, \emph{Parametric continued fractions for $\pi^2$, $\zeta(3)$, and other constants}, arXiv:2304.11727 (2023).
+\bibitem{lirec} Projet Ramanujan Machine, \emph{LIReC} (Library of Integer RElations and Constants), \url{https://github.com/RamanujanMachine/LIReC}.
+\bibitem{mo} M.~EL HMISSI, \emph{Are these continued fractions for $1/(\pi-3)$, $2/\log(27/16)$ and $3/\log(1024/729)$ known?}, question MathOverflow 518279 (2026), avec un commentaire de H.~Cohen, \url{https://mathoverflow.net/questions/518279}.
+\bibitem{euler} L.~Euler, \emph{Introductio in analysin infinitorum}, vol.~1, chap.~18, 1748.
+\bibitem{lw} L.~Lorentzen, H.~Waadeland, \emph{Continued Fractions with Applications}, North-Holland, 1992.
+\bibitem{dbz} R.~Dougherty-Bliss, D.~Zeilberger, \emph{Automatic conjecturing and proving of exact values of some infinite families of infinite continued fractions}, arXiv:2004.00090 (2020).
+\bibitem{repo} M.~EL HMISSI, \emph{gpu-pcf-conjectures: three continued fractions found by GPU search}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24485588}{doi:10.5281/zenodo.24485588}.
+\end{thebibliography}
+
+\end{document}

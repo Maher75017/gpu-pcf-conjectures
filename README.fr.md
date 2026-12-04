@@ -8,7 +8,7 @@ Trois fractions continues polynomiales trouvées par une recherche sur GPU. Chac
 
 **Mise à jour (28 novembre 2026).** B et B' sont maintenant **démontrées** : ce sont les cas k = 2 et k = 3 d'une famille infinie qui vient de la fraction continue d'Euler d'une série simple (voir [plus bas](#mise-à-jour--b-et-b-sont-démontrées-une-famille-infinie)). **A, pour 1/(π − 3), reste une conjecture numérique** : elle n'a pas cette structure. Question sur MathOverflow : [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
 
-**Note (4 décembre 2026).** Une courte note sur A (énoncé, vérification à 912 chiffres après 1 000 termes, vérifications de nouveauté, la famille démontrée derrière B et B'), en anglais : [note/EL_HMISSI_conjecture_pi_note.pdf](note/EL_HMISSI_conjecture_pi_note.pdf), source LaTeX dans [note/note_pi.tex](note/note_pi.tex).
+**Note (4 décembre 2026).** Une courte note sur A (énoncé, vérification à 912 chiffres après 1 000 termes, vérifications de nouveauté, la famille démontrée derrière B et B'), en français : [note/EL_HMISSI_conjecture_pi_note_fr.pdf](note/EL_HMISSI_conjecture_pi_note_fr.pdf) (source [note/note_pi_fr.tex](note/note_pi_fr.tex)), et en anglais : [note/EL_HMISSI_conjecture_pi_note.pdf](note/EL_HMISSI_conjecture_pi_note.pdf) (source [note/note_pi.tex](note/note_pi.tex)).
 
 Auteur : Maher EL HMISSI ([Maher75017](https://github.com/Maher75017)), novembre 2026. Code de recherche et analyse écrits avec l'aide de Claude (Anthropic). English: [README.md](README.md).
 
@@ -80,6 +80,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **28 novembre 2026** : Henri Cohen écrit dans un [commentaire](https://mathoverflow.net/questions/518279#comment1354704_518279) qu'il ne connaît pas A, et suggère le décalage n → n + 1/2, qui donne A½. A½ est ajoutée au dépôt.
 - **29 novembre 2026** : version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)), avec A½, cet historique et la citation ci-dessous.
 - **4 décembre 2026** : version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), avec une courte note en PDF sur A ([note/](note/)).
+- **4 décembre 2026** : version 1.3.1, avec une version française de la note.
 
 ## Comment citer
 

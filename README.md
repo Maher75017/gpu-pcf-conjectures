@@ -8,7 +8,7 @@ Three polynomial continued fractions found by a GPU search, each matching a clos
 
 **Update (28 November 2026).** B and B' are now **proved**: they are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (see [below](#update-b-and-b-are-proved-an-infinite-family)). **A, for 1/(π − 3), remains a numerical conjecture**: it does not have this structure. Question on MathOverflow: [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
 
-**Note (4 December 2026).** A short note on A (statement, evidence to 912 digits after 1,000 terms, novelty checks, the proved family behind B and B'): [note/EL_HMISSI_conjecture_pi_note.pdf](note/EL_HMISSI_conjecture_pi_note.pdf), LaTeX source in [note/note_pi.tex](note/note_pi.tex).
+**Note (4 December 2026).** A short note on A (statement, evidence to 912 digits after 1,000 terms, novelty checks, the proved family behind B and B'): [note/EL_HMISSI_conjecture_pi_note.pdf](note/EL_HMISSI_conjecture_pi_note.pdf), LaTeX source in [note/note_pi.tex](note/note_pi.tex). French version: [note/EL_HMISSI_conjecture_pi_note_fr.pdf](note/EL_HMISSI_conjecture_pi_note_fr.pdf) ([note/note_pi_fr.tex](note/note_pi_fr.tex)).
 
 Author: Maher EL HMISSI ([Maher75017](https://github.com/Maher75017)), November 2026. Search code and analysis written with the help of Claude (Anthropic). Français : [README.fr.md](README.fr.md).
 
@@ -100,6 +100,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **28 November 2026**: Henri Cohen writes in a [comment](https://mathoverflow.net/questions/518279#comment1354704_518279) that he does not know A, and suggests the shift n → n + 1/2, which gives A½. A½ is added to the repository.
 - **29 November 2026**: version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)), with A½, this history and the citation below.
 - **4 December 2026**: version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), with a short note in PDF on A ([note/](note/)).
+- **4 December 2026**: version 1.3.1, with a French version of the note.
 
 ## How to cite
 
