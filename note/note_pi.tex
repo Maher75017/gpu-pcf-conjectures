@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks,pdftitle={A polynomial continued fraction conjectured to converge to 1/(pi-3)},pdfauthor={Maher EL HMISSI}]{hyperref}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{theorem}{Theorem}
+
+\title{A polynomial continued fraction conjectured to converge to $1/(\pi-3)$}
+\author{Maher EL HMISSI\\[2pt]\small Paris, France \quad GitHub: \texttt{Maher75017}}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a polynomial continued fraction, with partial numerators of degree~4 and partial denominators of degree~2, found by an exhaustive GPU search. Its value agrees with $1/(\pi-3)$ to 912 decimal digits after 1000 terms. To our knowledge it is new: it is absent from the references and databases we checked, and H.~Cohen, author of a large collection of polynomial continued fractions, stated publicly that he does not know it. We record the numerical evidence, a shifted form for $\log(1+\sqrt2)/\sqrt2$ pointed out by Cohen, the checks we ran and their limits, and two companion formulas from the same searches, which we prove to be cases of an infinite family coming from Euler's continued fraction. No proof of the main conjecture is known to us.
+\end{abstract}
+
+\section{Statement}
+
+We write a continued fraction as
+\[
+  V = a(0) + \cfrac{b(1)}{a(1) + \cfrac{b(2)}{a(2) + \cfrac{b(3)}{a(3) + \cdots}}}
+\]
+(the convention of the Ramanujan Machine project~\cite{raayoni}). Its convergents are $p_n/q_n$, with
+$p_{-1}=1$, $p_0=a(0)$, $q_{-1}=0$, $q_0=1$, and
+$p_n = a(n)\,p_{n-1} + b(n)\,p_{n-2}$, $q_n = a(n)\,q_{n-1} + b(n)\,q_{n-2}$ for $n\ge1$.
+
+\begin{conjecture}\label{conj:A}
+With $a(n) = 7n^2 + 17n + 7$ and $b(n) = 2n^2(2n-1)^2$,
+\[
+  \frac{1}{\pi-3} = 7 + \cfrac{2}{31 + \cfrac{72}{69 + \cfrac{450}{121 + \cfrac{1568}{187 + \cdots}}}}
+\]
+or equivalently $\pi = 3 + 1/V$.
+\end{conjecture}
+
+\section{Numerical evidence}
+
+All convergents were computed in exact integer arithmetic, and only the final division was done in floating point, with 1200 significant digits.
+
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$n$ & correct digits of $p_n/q_n$ against $1/(\pi-3)$ \\
+\midrule
+10 & 12 \\
+100 & 96 \\
+400 & 369 \\
+1000 & 912 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fraction gains about $0.9$ digit per term. This matches the growth of the recurrence: $a(n)\sim 7n^2$ and $b(n)\sim 8n^4$, so the characteristic equation $t^2 - 7t - 8 = 0$ has roots $8$ and $-1$, and the error of the convergents decreases roughly like $8^{-n}$ ($\log_{10} 8 \approx 0.903$).
+
+The first convergents are
+\[
+  p_n = 7,\ 219,\ 15615,\ 1987965,\ 396233775,\ \dots \qquad
+  q_n = 1,\ 31,\ 2211,\ 281481,\ 56103795,\ \dots
+\]
+for $n = 0, 1, 2, \dots$ Neither sequence was in the OEIS on 4 December 2026. The decimal expansion of $1/(\pi-3) = 7.0625133059310457697\ldots$ is \href{https://oeis.org/A365350}{A365350}.
+
+\section{A shifted form (H. Cohen)}
+
+On MathOverflow~\cite{mo}, H.~Cohen pointed out that the now standard shift $n \to n + \tfrac12$ turns Conjecture~\ref{conj:A} into a continued fraction for $\log(1+\sqrt2)/\sqrt2$. With integer coefficients:
+
+\begin{conjecture}[pointed out by H. Cohen]
+With $a(n) = 28n^2 + 96n + 69$ and $b(n) = 32n^2(2n+1)^2$, the continued fraction converges to
+\[
+  \frac{1}{5 - 4\sqrt2\,\log(1+\sqrt2)} .
+\]
+\end{conjecture}
+
+After 1000 terms the agreement is 910 digits.
+
+\section{How it was found}
+
+The search enumerated polynomial continued fractions with $a(n)$ of degree at most~3 and eight shapes of $b(n)$: 6\,933\,454\,848 fractions, compared with 20 constants on an RTX~5090 in 36.8~seconds. Conjecture~\ref{conj:A} first appeared there, among otherwise known formulas (Ap\'ery, the Ramanujan Machine, Zagier, rescaled copies). A second, independent search found it again: 168\,001 continued fractions of degree~2, whose limits were tested against pairs of constants with PSLQ.
+
+Every run had two controls.
+\begin{itemize}
+\item \emph{Positive controls:} known formulas planted in the search space, for example Ap\'ery's
+\[6/\zeta(3) = 5 - 1^6/(117 - 2^6/(535 - \cdots)),\]
+were always found.
+\item \emph{Negative controls:} random constants placed in the same identification table were never confirmed.
+\end{itemize}
+A match at 10 digits only counted after an exact-integer recomputation agreed to at least 50 digits, and the final check used more than 200 digits.
+
+\section{Novelty checks and their limits}
+
+\begin{itemize}
+\item \textbf{Cohen's parametric families}~\cite{cohen}, the reference list of low-degree families for $\pi^2$, $\zeta(3)$ and related constants: Conjecture~\ref{conj:A} is not in it. Its author confirmed on MathOverflow (28 November 2026) that he does not know it~\cite{mo}.
+\item \textbf{The Ramanujan Machine paper}~\cite{raayoni}: Conjecture~\ref{conj:A} is not among its conjectures.
+\item \textbf{LIReC}~\cite{lirec}, the public database of the Ramanujan Machine project (827 continued fractions, queried on 24 November 2026): the canonical form of Conjecture~\ref{conj:A},
+\[\texttt{[[8,-8,2,0,0],[49,140,79,-30,-21]]},\]
+is absent. In the same query, the positive controls (their $8/\pi^2$ conjecture and Ap\'ery's fraction for $\zeta(3)$) were found.
+\item \textbf{OEIS}: the sequences $p_n$ and $q_n$ above are absent.
+\end{itemize}
+These sources are a selection, and the literature on continued fractions is large. Absence from them is evidence, not proof, that the formula is new. References are welcome.
+
+\section{What Conjecture 1 is not}
+
+The two companion formulas of Section~\ref{sec:family} are Euler continued fractions of series. For them, the numerators $p_n$ factor into small primes: the largest prime factors are $3, 5, 7, 7, 11, 13, \ldots$ for $k=2$.
+
+Conjecture~\ref{conj:A} does not have this signature:
+\begin{itemize}
+\item the largest prime factors of its $p_n$ are $73, 347, 6311, 27953, \ldots$ (for example $p_3 = 3^2\cdot5\cdot7\cdot6311$ and $q_3 = 3\cdot93827$);
+\item no combination $u\,p_n + v\,q_n$ with $|u|, |v| \le 12$ has only small prime factors.
+\end{itemize}
+So it does not come from Euler's continued fraction of a series with a simple term ratio, at least not in this direct way.
+
+\section{Two companion formulas, proved}\label{sec:family}
+
+The same searches produced two other continued fractions,
+\[
+  \frac{2}{\log(27/16)} \quad\text{with } a(n) = 10n^2 + 11n + 4,\ b(n) = -4n^2(2n-1)^2,
+\]
+\[
+  \frac{3}{\log(1024/729)} \quad\text{with } a(n) = 20n^2 + 26n + 9,\ b(n) = -9n^2(2n-1)^2 .
+\]
+They are the cases $k=2$ and $k=3$ of the following family.
+
+\begin{theorem}
+For every real $k>1$, the continued fraction with
+\[
+  a(n) = 2(k^2+1)n^2 + (3k^2-1)n + k^2, \qquad b(n) = -k^2 n^2 (2n-1)^2
+\]
+converges to $k/L_k$, where
+\[
+  L_k = (k-1)\log(k-1) + (k+1)\log(k+1) - 2k\log k = \sum_{m\ge1} \frac{1}{m(2m-1)\,k^{2m-1}} .
+\]
+\end{theorem}
+
+\begin{proof}[Sketch]
+The terms $t_m = 1/(m(2m-1)k^{2m-1})$ of the series have ratio
+\[
+  r_m = \frac{t_{m+1}}{t_m} = \frac{m(2m-1)}{k^2(m+1)(2m+1)} .
+\]
+Euler's continued fraction for a series~\cite{euler} gives
+\[
+  S = \cfrac{t_1}{1 - \cfrac{r_1}{1 + r_1 - \cfrac{r_2}{1 + r_2 - \cdots}}}
+\]
+with $t_1 = 1/k$, so $V = k/S = k^2\bigl(1 - r_1/(1 + r_1 - \cdots)\bigr)$. The equivalence transformation~\cite{lw} with $c_n = k^2(n+1)(2n+1)$ gives
+\[
+  a(n) = c_n(1+r_n), \qquad b(n) = -r_n\,c_{n-1}\,c_n, \qquad a(0) = c_0 = k^2,
+\]
+which are the polynomials above. The series converges for $k>1$, and the continued fraction gains about $\log_{10}(k^2)$ digits per term.
+\end{proof}
+
+These two formulas are elementary consequences of a classical method, so we do not consider them new in a deep sense. We include them because they come from the same searches and show what Conjecture~\ref{conj:A} is not.
+
+Several conjectures of the Ramanujan Machine have since been proved, sometimes automatically~\cite{dbz}. We hope Conjecture~\ref{conj:A} will be too.
+
+\section*{Data and code}
+
+The search code, the controls and the verification scripts are in the repository~\cite{repo}. The script \path{verifier_formules.py} checks the formulas, and \path{verifier_famille.py} checks the family.
+
+\section*{Acknowledgments}
+
+We thank Henri Cohen for his comment on MathOverflow and for the shifted form. The search code and parts of the analysis were written with the help of Claude (Anthropic). Every numerical claim in this note was recomputed in exact integer arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{raayoni} G.~Raayoni, S.~Gottlieb, Y.~Manor, G.~Pisha, Y.~Harris, U.~Mendlovic, D.~Haviv, Y.~Hadad, I.~Kaminer, \emph{Generating conjectures on fundamental constants with the Ramanujan Machine}, Nature \textbf{590} (2021), 67--73. arXiv:1907.00205.
+\bibitem{cohen} H.~Cohen, \emph{Parametric continued fractions for $\pi^2$, $\zeta(3)$, and other constants}, arXiv:2304.11727 (2023).
+\bibitem{lirec} The Ramanujan Machine project, \emph{LIReC} (Library of Integer RElations and Constants), \url{https://github.com/RamanujanMachine/LIReC}.
+\bibitem{mo} M.~EL HMISSI, \emph{Are these continued fractions for $1/(\pi-3)$, $2/\log(27/16)$ and $3/\log(1024/729)$ known?}, MathOverflow question 518279 (2026), with a comment by H.~Cohen, \url{https://mathoverflow.net/questions/518279}.
+\bibitem{euler} L.~Euler, \emph{Introductio in analysin infinitorum}, vol.~1, ch.~18, 1748.
+\bibitem{lw} L.~Lorentzen, H.~Waadeland, \emph{Continued Fractions with Applications}, North-Holland, 1992.
+\bibitem{dbz} R.~Dougherty-Bliss, D.~Zeilberger, \emph{Automatic conjecturing and proving of exact values of some infinite families of infinite continued fractions}, arXiv:2004.00090 (2020).
+\bibitem{repo} M.~EL HMISSI, \emph{gpu-pcf-conjectures: three continued fractions found by GPU search}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24485588}{doi:10.5281/zenodo.24485588}.
+\end{thebibliography}
+
+\end{document}
