@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
-DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
+DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.3.0 : [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
 Trois fractions continues polynomiales trouvées par une recherche sur GPU. Chacune coïncide avec une forme close sur environ 220 chiffres, et aucune ne figure dans les références et la base de données que nous avons consultées.
 
@@ -79,7 +79,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **28 novembre 2026** : B et B' démontrées. Ce sont les cas k = 2 et k = 3 d'une famille infinie donnée par la fraction continue d'Euler. Deux erreurs de la version 1.0.0 sont corrigées. Version 1.1.0 ([10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640)).
 - **28 novembre 2026** : Henri Cohen écrit dans un [commentaire](https://mathoverflow.net/questions/518279#comment1354704_518279) qu'il ne connaît pas A, et suggère le décalage n → n + 1/2, qui donne A½. A½ est ajoutée au dépôt.
 - **29 novembre 2026** : version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)), avec A½, cet historique et la citation ci-dessous.
-- **4 décembre 2026** : version 1.3.0, avec une courte note en PDF sur A ([note/](note/)).
+- **4 décembre 2026** : version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), avec une courte note en PDF sur A ([note/](note/)).
 
 ## Comment citer
 
