@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
-DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
+DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
 Three polynomial continued fractions found by a GPU search, each matching a closed form to about 220 digits, and not found in the references and database we checked.
 
@@ -100,7 +100,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **28 November 2026**: Henri Cohen writes in a [comment](https://mathoverflow.net/questions/518279#comment1354704_518279) that he does not know A, and suggests the shift n → n + 1/2, which gives A½. A½ is added to the repository.
 - **29 November 2026**: version 1.2.0 ([10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845)), with A½, this history and the citation below.
 - **4 December 2026**: version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), with a short note in PDF on A ([note/](note/)).
-- **4 December 2026**: version 1.3.1, with a French version of the note.
+- **4 December 2026**: version 1.3.1 ([10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622)), with a French version of the note.
 
 ## How to cite
 
