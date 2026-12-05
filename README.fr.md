@@ -1,6 +1,6 @@
 # Nouveau théorème : 1/(π − 3) = 7 + 2/(31 + 72/(69 + ⋯))
 
-Dépôt `new-theorem-1-over-pi-minus-3`, anciennement `gpu-pcf-conjectures` (renommé le 5 décembre 2026 ; les anciens liens redirigent ici).
+Trouvée par une recherche sur GPU, puis démontrée. Dépôt `new-theorem-1-over-pi-minus-3`, anciennement `gpu-pcf-conjectures` (renommé le 5 décembre 2026 ; les anciens liens redirigent ici).
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
