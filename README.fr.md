@@ -84,6 +84,41 @@ En bref (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)) :
 
 [proof/check_A_half.py](proof/check_A_half.py) (SymPy, environ 10 s) vérifie chaque identité de la note en arithmétique exacte, y compris par une seconde voie sans variation des constantes et par les séries exactes pour n < 60, et ajoute des contrôles numériques (912 chiffres à n = 1000, branches, constantes de croissance) : 45 vérifications. Ses messages sont en anglais.
 
+## Figures
+
+Le fonctionnement des démonstrations de A et A½ :
+
+```mermaid
+flowchart TD
+    R["p(n), q(n) : récurrence à trois termes"] --> N["Normaliser<br/>A : 4ⁿ p(n)/(2n+1)!   ·   A½ : p(n−1)/(2·(2n)!)"]
+    N --> E["Équation différentielle linéaire pour les séries génératrices,<br/>qui se factorise en un opérateur d'ordre 2"]
+    E --> G1["Numérateurs : fonction algébrique explicite de s = √(1 − 8z)"]
+    E --> G2["Dénominateurs : variation des constantes<br/>arctan pour A, argth pour A½"]
+    G1 --> S["Seule singularité sur le cercle |z| = 1/8 : z = 1/8<br/>(transfert de Flajolet–Odlyzko)"]
+    G2 --> S
+    S --> L["A : p(n)/q(n) → 1/(π − 3)<br/>A½ : p(n)/q(n) → 1/(5 − 4√2 log(1+√2))"]
+```
+
+Les figures sont légendées en anglais.
+
+![Figure 1](figures/fig1_generating_function_3d.png)
+
+**Figure 1.** Formule A : la série génératrice G(z) = Σ 4ⁿ p(n)/(2n+1)! zⁿ des numérateurs normalisés (forme close tirée de la démonstration), représentée par log₁₀ |G(z)| sur le plan complexe. Sur le cercle de convergence |z| = 1/8 (en pointillés), elle n'explose qu'en z = 1/8, comme (1 − 8z)^(−5/2) ; la comparaison de la constante devant ce terme avec celle des dénominateurs donne π − 3.
+
+![Figure 2](figures/fig2_phase_portraits.png)
+
+**Figure 2.** Portraits de phase des séries génératrices des numérateurs normalisés, (a) pour A et (b) pour A½ : la couleur est arg G(z), les traits fins sont les lignes de niveau de |G(z)|. Les deux sont analytiques dans le disque |z| < 1/8, et leur singularité dominante est z = 1/8. Pour A, il y a un second point de branchement, en z = −1.
+
+![Figure 3](figures/fig3_convergence.png)
+
+**Figure 3.** Nombre de chiffres exacts de la limite après n termes. Chaque terme ajoute un nombre fixe de chiffres : log₁₀ 8 pour A et A½, log₁₀ 4 pour B, log₁₀ 9 pour B′. Ce nombre est le log₁₀ du rapport des deux racines de t² = αt + β, où a(n) ≈ αn² et b(n) ≈ βn⁴.
+
+![Figure 4](figures/fig4_large_prime_factors.png)
+
+**Figure 4.** Chiffres du numérateur p(n) qui restent après avoir retiré tous ses facteurs premiers inférieurs à 10⁴. Pour B et B′, il ne reste rien (0 pour tout n ≤ 60) : leurs numérateurs sont des produits de petits nombres premiers, la signature de la fraction continue d'Euler d'une série. Pour A et A½, il croît à peu près linéairement avec n : leurs numérateurs ont de grands facteurs premiers, elles ne sont donc pas de ce type, d'où la nécessité d'une autre méthode.
+
+Figures et schéma : Maher EL HMISSI. `python3 figures/make_figures.py` (numpy, matplotlib, mpmath, quelques secondes) redessine les quatre figures.
+
 ## Vérifications de nouveauté (et leurs limites)
 
 - **Henri Cohen, « Parametric continued fractions for π², ζ(3), and other constants » (arXiv 2304.11727)**, la liste de référence des familles de bas degré : A, B et B' n'y figurent pas. Son auteur a confirmé sur MathOverflow (28 novembre 2026) qu'il ne connaît pas A. L'article ne donne aucune fraction explicite pour π (seulement la mention de familles paramétriques) ni pour log(a/b).
@@ -117,6 +152,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **4 décembre 2026** : A démontrée. Version 2.0.0 ([10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539)), avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/](proof/)).
 - **5 décembre 2026** : A½, le décalage de A suggéré par Henri Cohen, démontrée par la même méthode. Version 2.1.0 ([10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092)), avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_A_half.py](proof/check_A_half.py)).
 - **5 décembre 2026** : la démonstration de A a aussi sa propre fiche Zenodo, comme prépublication avec les deux PDF ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
+- **5 décembre 2026** : [figures](#figures) des séries génératrices, de la convergence et des facteurs premiers, et un schéma de la démonstration.
 
 ## Comment citer
 

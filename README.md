@@ -84,6 +84,39 @@ In short (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)):
 
 [proof/check_A_half.py](proof/check_A_half.py) (SymPy, about 10 s) checks every identity of the note in exact arithmetic, including a second route without variation of constants and the exact series for n < 60, and adds numerical checks (912 digits at n = 1000, branches, growth constants): 45 checks.
 
+## Figures
+
+How the proofs of A and A½ work:
+
+```mermaid
+flowchart TD
+    R["p(n), q(n): three-term recurrence"] --> N["Normalise<br/>A: 4ⁿ p(n)/(2n+1)!   ·   A½: p(n−1)/(2·(2n)!)"]
+    N --> E["Linear differential equation for the generating functions,<br/>which factorises into an operator of order 2"]
+    E --> G1["Numerators: explicit algebraic function of s = √(1 − 8z)"]
+    E --> G2["Denominators: variation of constants<br/>arctan for A, artanh for A½"]
+    G1 --> S["Only singularity on the circle |z| = 1/8: z = 1/8<br/>(Flajolet–Odlyzko transfer)"]
+    G2 --> S
+    S --> L["A: p(n)/q(n) → 1/(π − 3)<br/>A½: p(n)/q(n) → 1/(5 − 4√2 log(1+√2))"]
+```
+
+![Figure 1](figures/fig1_generating_function_3d.png)
+
+**Figure 1.** Formula A: the generating function G(z) = Σ 4ⁿ p(n)/(2n+1)! zⁿ of the normalised numerators (closed form from the proof), shown as log₁₀ |G(z)| over the complex plane. On the circle of convergence |z| = 1/8 (dashed) it blows up only at z = 1/8, like (1 − 8z)^(−5/2); comparing the constant in front of this term with the one for the denominators gives π − 3.
+
+![Figure 2](figures/fig2_phase_portraits.png)
+
+**Figure 2.** Phase portraits of the generating functions of the normalised numerators, (a) for A and (b) for A½: the colour is arg G(z), the thin lines are level curves of |G(z)|. Both are analytic in the disc |z| < 1/8, and their dominant singularity is z = 1/8. For A there is a second branch point, at z = −1.
+
+![Figure 3](figures/fig3_convergence.png)
+
+**Figure 3.** Correct digits of the limit after n terms. Each term adds a fixed number of digits: log₁₀ 8 for A and A½, log₁₀ 4 for B, log₁₀ 9 for B′. This number is log₁₀ of the ratio of the two roots of t² = αt + β, where a(n) ≈ αn² and b(n) ≈ βn⁴.
+
+![Figure 4](figures/fig4_large_prime_factors.png)
+
+**Figure 4.** Digits of the numerator p(n) that remain after removing all its prime factors below 10⁴. For B and B′ nothing remains (0 for every n ≤ 60): their numerators are products of small primes, the signature of Euler's continued fraction of a series. For A and A½ it grows roughly linearly with n: their numerators have large prime factors, so they are not of this type, which is why another method was needed.
+
+Figures and diagram: Maher EL HMISSI. `python3 figures/make_figures.py` (numpy, matplotlib, mpmath, a few seconds) redraws the four figures.
+
 ## Novelty checks (and their limits)
 
 - **Henri Cohen, "Parametric continued fractions for π², ζ(3), and other constants" (arXiv 2304.11727)**, the reference list of low-degree families: A, B and B' are not in it. Its author confirmed on MathOverflow (28 November 2026) that he does not know A. The paper gives no explicit continued fraction for π (only a mention of parametric families) and none for log(a/b).
@@ -122,6 +155,7 @@ python3 check_direct_L3.py       # L3 F = 0 directly
 python3 check_numerics.py        # branches and constants (scipy, mpmath)
 python3 check_A_half.py          # proof of A-half (SymPy), ~10 s
 cd ..
+python3 figures/make_figures.py  # the four figures, a few seconds
 cd search
 # run 1 (GPU)
 nvcc -O3 -arch=native -o cf cf.cu && ./cf && python3 verif.py hits.txt
@@ -145,6 +179,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **4 December 2026**: A proved. Version 2.0.0 ([10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539)), with the proof in English and French ([note/](note/)) and its checks ([proof/](proof/)).
 - **5 December 2026**: A½, the shift of A suggested by Henri Cohen, proved by the same method. Version 2.1.0 ([10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092)), with the proof in English and French ([note/](note/)) and its checks ([proof/check_A_half.py](proof/check_A_half.py)).
 - **5 December 2026**: the proof of A also gets its own Zenodo record, as a preprint with both PDFs ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
+- **5 December 2026**: [figures](#figures) of the generating functions, the convergence and the prime factors, and a diagram of the proof.
 
 ## How to cite
 
