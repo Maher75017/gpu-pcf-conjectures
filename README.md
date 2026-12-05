@@ -89,6 +89,7 @@ In short (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)):
 How the proofs of A and A½ work:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
 flowchart TD
     R["p(n), q(n): three-term recurrence"] --> N["Normalise<br/>A: 4ⁿ p(n)/(2n+1)!   ·   A½: p(n−1)/(2·(2n)!)"]
     N --> E["Linear differential equation for the generating functions,<br/>which factorises into an operator of order 2"]

@@ -89,6 +89,7 @@ En bref (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)) :
 Le fonctionnement des démonstrations de A et A½ :
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
 flowchart TD
     R["p(n), q(n) : récurrence à trois termes"] --> N["Normaliser<br/>A : 4ⁿ p(n)/(2n+1)!   ·   A½ : p(n−1)/(2·(2n)!)"]
     N --> E["Équation différentielle linéaire pour les séries génératrices,<br/>qui se factorise en un opérateur d'ordre 2"]
