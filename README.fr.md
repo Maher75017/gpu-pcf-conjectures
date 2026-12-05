@@ -88,17 +88,7 @@ En bref (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)) :
 
 Le fonctionnement des démonstrations de A et A½ :
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
-flowchart TD
-    R["p(n), q(n) : récurrence à trois termes"] --> N["Normaliser<br/>A : 4ⁿ p(n)/(2n+1)!   ·   A½ : p(n−1)/(2·(2n)!)"]
-    N --> E["Équation différentielle linéaire pour les séries génératrices,<br/>qui se factorise en un opérateur d'ordre 2"]
-    E --> G1["Numérateurs : fonction algébrique explicite de s = √(1 − 8z)"]
-    E --> G2["Dénominateurs : variation des constantes<br/>arctan pour A, argth pour A½"]
-    G1 --> S["Seule singularité sur le cercle |z| = 1/8 : z = 1/8<br/>(transfert de Flajolet–Odlyzko)"]
-    G2 --> S
-    S --> L["A : p(n)/q(n) → 1/(π − 3)<br/>A½ : p(n)/q(n) → 1/(5 − 4√2 log(1+√2))"]
-```
+![Fonctionnement des démonstrations de A et A½](figures/fig0_proof_diagram.png)
 
 Les figures sont légendées en anglais.
 
@@ -118,7 +108,7 @@ Les figures sont légendées en anglais.
 
 **Figure 4.** Chiffres du numérateur p(n) qui restent après avoir retiré tous ses facteurs premiers inférieurs à 10⁴. Pour B et B′, il ne reste rien (0 pour tout n ≤ 60) : leurs numérateurs sont des produits de petits nombres premiers, la signature de la fraction continue d'Euler d'une série. Pour A et A½, il croît à peu près linéairement avec n : leurs numérateurs ont de grands facteurs premiers, elles ne sont donc pas de ce type, d'où la nécessité d'une autre méthode.
 
-Figures et schéma : Maher EL HMISSI. `python3 figures/make_figures.py` (numpy, matplotlib, mpmath, quelques secondes) redessine les quatre figures.
+Figures et schéma : Maher EL HMISSI. `python3 figures/make_figures.py` (numpy, matplotlib, mpmath, quelques secondes) redessine le schéma et les quatre figures.
 
 ## Vérifications de nouveauté (et leurs limites)
 

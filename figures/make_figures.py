@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures of gpu-pcf-conjectures (Maher EL HMISSI, 2026).
 
-    python3 make_figures.py      # writes fig1..fig4 (PNG) next to this file
+    python3 make_figures.py      # writes fig0..fig4 (PNG) next to this file
 
 Needs numpy, matplotlib and mpmath. About 20 s.
 """
@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.patheffects as pe  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 CREDIT = "Maher EL HMISSI, 2026  ·  github.com/Maher75017/gpu-pcf-conjectures"
@@ -78,6 +79,56 @@ def gen_a_half(z):
     s = np.sqrt(1 - 8 * z + 0j)
     return ((9 - 6 * s - s ** 2) / (4 * s ** 5)
             * np.sqrt((1 + s) * (3 + s) / 8))
+
+
+def fig_diagram():
+    """Figure 0: the steps of the proofs of A and A½."""
+    fig = plt.figure(figsize=(7.2, 5.2))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    ax.axis("off")
+    boxes = {  # key: (x centre, y centre, width, text)
+        "rec": (5, 9.0, 6.4, "p(n), q(n): the three-term recurrence"),
+        "norm": (5, 7.55, 8.6, "Normalise:   A: 4ⁿ p(n) / (2n+1)!     "
+                 "A½: p(n−1) / (2·(2n)!)"),
+        "ode": (5, 6.05, 8.6, "Linear differential equation for the "
+                "generating functions,\nfactorised into an operator of "
+                "order 2"),
+        "num": (2.75, 4.35, 4.3, "Numerators: an explicit algebraic\n"
+                "function of s = √(1 − 8z)"),
+        "den": (7.25, 4.35, 4.3, "Denominators: variation of constants\n"
+                "(arctan for A, artanh for A½)"),
+        "sing": (5, 2.7, 8.6, "On the circle |z| = 1/8 the only singularity "
+                 "is z = 1/8:\nFlajolet–Odlyzko transfer theorem"),
+        "lim": (5, 1.15, 8.6, "A:  p(n)/q(n) → 1/(π − 3)          "
+                "A½:  p(n)/q(n) → 1/(5 − 4√2 log(1+√2))"),
+    }
+    height = {"rec": 0.75, "norm": 0.75, "lim": 0.8}
+    for key, (xc, yc, w, text) in boxes.items():
+        h = height.get(key, 1.05)
+        last = key == "lim"
+        ax.add_patch(FancyBboxPatch(
+            (xc - w / 2, yc - h / 2), w, h,
+            boxstyle="round,pad=0.02,rounding_size=0.15",
+            fc="#dbe8f5" if last else "#f4f4f4",
+            ec=COLORS["A"] if last else "#9a9a9a", lw=1.3 if last else 0.9))
+        ax.text(xc, yc, text, ha="center", va="center", fontsize=9.5,
+                fontweight="bold" if last else "normal",
+                linespacing=1.4)
+    arrows = [("rec", "norm"), ("norm", "ode"), ("ode", "num"),
+              ("ode", "den"), ("num", "sing"), ("den", "sing"),
+              ("sing", "lim")]
+    for a, b in arrows:
+        xa, ya = boxes[a][0], boxes[a][1] - height.get(a, 1.05) / 2
+        xb, yb = boxes[b][0], boxes[b][1] + height.get(b, 1.05) / 2
+        ax.annotate("", xy=(xb, yb + 0.03), xytext=(xa, ya - 0.03),
+                    arrowprops=dict(arrowstyle="-|>", color="#555555",
+                                    lw=1.1, shrinkA=0, shrinkB=0))
+    ax.text(0.2, 9.85, "How the proofs of A and A½ work", fontsize=10.5,
+            va="top")
+    add_credit(fig, y=0.02)
+    return fig
 
 
 def fig_relief():
@@ -238,6 +289,7 @@ def fig_large_primes(n_max=60, bound=10 ** 4):
 
 
 FIGURES = {
+    "fig0_proof_diagram.png": fig_diagram,
     "fig1_generating_function_3d.png": fig_relief,
     "fig2_phase_portraits.png": fig_phase,
     "fig3_convergence.png": fig_convergence,

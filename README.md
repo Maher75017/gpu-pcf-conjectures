@@ -88,17 +88,7 @@ In short (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)):
 
 How the proofs of A and A½ work:
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
-flowchart TD
-    R["p(n), q(n): three-term recurrence"] --> N["Normalise<br/>A: 4ⁿ p(n)/(2n+1)!   ·   A½: p(n−1)/(2·(2n)!)"]
-    N --> E["Linear differential equation for the generating functions,<br/>which factorises into an operator of order 2"]
-    E --> G1["Numerators: explicit algebraic function of s = √(1 − 8z)"]
-    E --> G2["Denominators: variation of constants<br/>arctan for A, artanh for A½"]
-    G1 --> S["Only singularity on the circle |z| = 1/8: z = 1/8<br/>(Flajolet–Odlyzko transfer)"]
-    G2 --> S
-    S --> L["A: p(n)/q(n) → 1/(π − 3)<br/>A½: p(n)/q(n) → 1/(5 − 4√2 log(1+√2))"]
-```
+![How the proofs of A and A½ work](figures/fig0_proof_diagram.png)
 
 ![Figure 1](figures/fig1_generating_function_3d.png)
 
@@ -116,7 +106,7 @@ flowchart TD
 
 **Figure 4.** Digits of the numerator p(n) that remain after removing all its prime factors below 10⁴. For B and B′ nothing remains (0 for every n ≤ 60): their numerators are products of small primes, the signature of Euler's continued fraction of a series. For A and A½ it grows roughly linearly with n: their numerators have large prime factors, so they are not of this type, which is why another method was needed.
 
-Figures and diagram: Maher EL HMISSI. `python3 figures/make_figures.py` (numpy, matplotlib, mpmath, a few seconds) redraws the four figures.
+Figures and diagram: Maher EL HMISSI. `python3 figures/make_figures.py` (numpy, matplotlib, mpmath, a few seconds) redraws the diagram and the four figures.
 
 ## Novelty checks (and their limits)
 
