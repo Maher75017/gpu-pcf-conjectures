@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
-DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.0.0 (proof of A): [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
+DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.1.0 (proof of A½): [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (proof of A): [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
 **A is proved (4 December 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) is now a theorem: see [Proof of A](#proof-of-a-4-december-2026).
 
@@ -142,7 +142,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **4 December 2026**: version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), with a short note in PDF on A ([note/](note/)).
 - **4 December 2026**: version 1.3.1 ([10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622)), with a French version of the note.
 - **4 December 2026**: A proved. Version 2.0.0 ([10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539)), with the proof in English and French ([note/](note/)) and its checks ([proof/](proof/)).
-- **5 December 2026**: A½, the shift of A suggested by Henri Cohen, proved by the same method. Version 2.1.0, with the proof in English and French ([note/](note/)) and its checks ([proof/check_A_half.py](proof/check_A_half.py)).
+- **5 December 2026**: A½, the shift of A suggested by Henri Cohen, proved by the same method. Version 2.1.0 ([10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092)), with the proof in English and French ([note/](note/)) and its checks ([proof/check_A_half.py](proof/check_A_half.py)).
 
 ## How to cite
 
