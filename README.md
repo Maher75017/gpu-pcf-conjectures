@@ -6,6 +6,8 @@ DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.
 
 **A is proved (4 December 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) is now a theorem: see [Proof of A](#proof-of-a-4-december-2026).
 
+**A½ is proved (5 December 2026).** Henri Cohen's shift of A, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), is also a theorem, by the same method: see [below](#the-shifted-fraction-of-henri-cohen-proved-5-december-2026).
+
 Three polynomial continued fractions found by a GPU search, each matching a closed form to about 220 digits, and not found in the references and database we checked. All three are now proved.
 
 **Update (28 November 2026).** B and B' are now **proved**: they are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (see [below](#update-b-and-b-are-proved-an-infinite-family)). A, for 1/(π − 3), does not have this structure; it was proved on 4 December 2026 by another method (see [below](#proof-of-a-4-december-2026)). Question on MathOverflow: [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
@@ -64,15 +66,23 @@ k = 2 gives B (L₂ = ln(27/16)), k = 3 gives B' (L₃ = ln(1024/729)), k = 4 gi
 
 **What this means.** B and B' are elementary consequences of a classical method (Euler, 1748): they are not new in a deep sense, and we had not spotted the family behind them before this update. A does not fit: it has no polynomial tails of degree 2, the numerators p(n) of its convergents have large prime factors (largest: 73, 347, 6,311, 27,953, … against 3, 5, 7, 7, … for B), and no combination u·p(n) + v·q(n) with |u|, |v| ≤ 12 has only small prime factors. A was the open question; it is proved by another method (see [Proof of A](#proof-of-a-4-december-2026)). The family and its identification with Euler's continued fraction were found with the help of Claude.
 
-## A shifted: a continued fraction for log(1+√2)/√2 (Henri Cohen)
+## The shifted fraction of Henri Cohen (proved 5 December 2026)
 
 On MathOverflow (28 November 2026), Henri Cohen confirmed that he does not know A, and pointed out that the now standard shift n → n + 1/2 turns A into a continued fraction for log(1+√2)/√2. With integer coefficients:
 
 | | a(n) | b(n) | Value | Status |
 | --- | --- | --- | --- | --- |
-| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | conjecture (A shifted, suggested by H. Cohen); the method of the proof of A should apply, not done yet |
+| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | proved (5 December 2026); A shifted, suggested by H. Cohen |
 
-It agrees with the closed form to 218 digits (`verifier_formules.py`).
+It agrees with the closed form to 218 digits (`verifier_formules.py`), and it is proved by the method of the proof of A: [note/EL_HMISSI_proof_log.pdf](note/EL_HMISSI_proof_log.pdf) (9 pages, LaTeX source [note/proof_log.tex](note/proof_log.tex)); French version: [note/EL_HMISSI_proof_log_fr.pdf](note/EL_HMISSI_proof_log_fr.pdf) ([note/proof_log_fr.tex](note/proof_log_fr.tex)).
+
+In short (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)):
+
+1. Π(n) = p(n − 1)/(2 · (2n)!) has the algebraic generating function (9 − 6s − s²)/(4s⁵) · √((1 + s)(3 + s)/8). It is the other algebraic solution of the equation of A, the one with exponent −1/2 at z = 0: the shift n → n + 1/2 selects it.
+2. The generating function of Q(n) = q(n − 1)/(2 · (2n)!) follows by variation of constants, with artanh in place of arctan. log(1 + √2) enters at z = 0, through artanh(1/√2) = log(1 + √2).
+3. At z = 1/8, the difference between the two generating functions, Q − κP, is even in s: the whole (1 − 8z)^(−5/2) term of Q is κ times that of P. Singularity analysis gives p(n)/q(n) → 1/κ.
+
+[proof/check_A_half.py](proof/check_A_half.py) (SymPy, about 10 s) checks every identity of the note in exact arithmetic, including a second route without variation of constants and the exact series for n < 60, and adds numerical checks (912 digits at n = 1000, branches, growth constants): 45 checks.
 
 ## Novelty checks (and their limits)
 
@@ -83,7 +93,7 @@ It agrees with the closed form to 218 digits (`verifier_formules.py`).
   - any stored fraction whose limit is (p + qV)/(r + sV), integers up to 1,000: **none** for B and B'. For A, 24 stored fractions qualify, but only because they are other formulas for π and 1/(π − 3) is a Möbius transform of π.
 - LIReC canonical forms (top, bottom): A `[[8,-8,2,0,0],[49,140,79,-30,-21]]`; B `[[-16,16,-4,0,0],[100,20,-29,-3,12]]`; B' `[[-36,36,-9,0,0],[400,240,-124,-48,27]]`.
 
-**Limits.** The public LIReC database is a selection, and the literature on continued fractions is large. Absence from these sources is evidence, not proof, that the formulas are new. Corrections and references are welcome. Update: B and B' were later proved through Euler's continued fraction (see above); A was proved on 4 December 2026 (see above).
+**Limits.** The public LIReC database is a selection, and the literature on continued fractions is large. Absence from these sources is evidence, not proof, that the formulas are new. Corrections and references are welcome. Update: B and B' were later proved through Euler's continued fraction (see above); A was proved on 4 December 2026, and A½ on 5 December 2026 (see above).
 
 ## How they were found
 
@@ -110,6 +120,7 @@ python3 check_identities.py      # exact identities of the proof (SymPy), minute
 python3 check_series.py          # exact series, n <= 44
 python3 check_direct_L3.py       # L3 F = 0 directly
 python3 check_numerics.py        # branches and constants (scipy, mpmath)
+python3 check_A_half.py          # proof of A-half (SymPy), ~10 s
 cd ..
 cd search
 nvcc -O3 -arch=native -o cf cf.cu && ./cf && python3 verif.py hits.txt   # run 1 (GPU)
@@ -131,6 +142,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **4 December 2026**: version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), with a short note in PDF on A ([note/](note/)).
 - **4 December 2026**: version 1.3.1 ([10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622)), with a French version of the note.
 - **4 December 2026**: A proved. Version 2.0.0 ([10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539)), with the proof in English and French ([note/](note/)) and its checks ([proof/](proof/)).
+- **5 December 2026**: A½, the shift of A suggested by Henri Cohen, proved by the same method. Version 2.1.0, with the proof in English and French ([note/](note/)) and its checks ([proof/check_A_half.py](proof/check_A_half.py)).
 
 ## How to cite
 

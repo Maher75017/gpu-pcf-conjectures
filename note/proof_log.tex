@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks,pdftitle={Proof of Cohen's shifted continued fraction},pdfauthor={Maher EL HMISSI}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\dz}{\frac{d}{dz}}
+\DeclareMathOperator{\atanh}{artanh}
+
+\title{A proof that $\displaystyle \frac{1}{5 - 4\sqrt2\,\log(1+\sqrt2)} = 69 + \cfrac{288}{193 + \cfrac{3200}{373 + \cfrac{14112}{609 + \cdots}}}$}
+\author{Maher EL HMISSI\\[2pt]\small Paris, France \quad GitHub: \texttt{Maher75017}}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+H.~Cohen observed that the shift $n \mapsto n + \frac12$ in our continued fraction for $1/(\pi - 3)$ gives, after clearing denominators, the polynomial continued fraction with $a(n) = 28n^2 + 96n + 69$ and $b(n) = 32n^2(2n+1)^2$, whose value is numerically $1/\bigl(5 - 4\sqrt2\log(1+\sqrt2)\bigr)$. We prove this, with the method used for $1/(\pi-3)$. After the normalisation $p_{n-1} \mapsto p_{n-1}/(2\,(2n)!)$, the generating function of the numerators is an explicit algebraic function; the generating function of the denominators is obtained by variation of constants, with an inverse hyperbolic tangent in place of the arctangent. The constant $\atanh(1/\sqrt2) = \log(1+\sqrt2)$ enters at $z = 0$, and singularity analysis at $z = 1/8$ concludes. All identities were also checked with exact computer algebra.
+\end{abstract}
+
+\section{The result}
+
+As in \cite{proofpi}, we write
+\[
+  V = a(0) + \cfrac{b(1)}{a(1) + \cfrac{b(2)}{a(2) + \cdots}},
+\]
+with numerators and denominators $p_{-1} = 1$, $p_0 = a(0)$, $q_{-1} = 0$, $q_0 = 1$ and
+\begin{equation}\label{eq:rec}
+  y_n = a(n)\, y_{n-1} + b(n)\, y_{n-2} \qquad (n \ge 1).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $a(n) = 28n^2 + 96n + 69$, $b(n) = 32n^2(2n+1)^2$ and
+\[
+  \kappa = 5 - 4\sqrt2\,\log(1 + \sqrt2) = 0.01419807887815589\ldots
+\]
+Then $p_n/q_n \to 1/\kappa$, that is,
+\[
+  \frac{1}{5 - 4\sqrt2\log(1+\sqrt2)} = 69 + \cfrac{288}{193 + \cfrac{3200}{373 + \cfrac{14112}{609 + \cdots}}} .
+\]
+More precisely, as $n \to \infty$,
+\[
+  \frac{p_n}{2\,(2n+2)!} = \frac{6\sqrt6}{\sqrt\pi}\, 8^n n^{3/2}\bigl(1 + O(n^{-1/2})\bigr),
+  \qquad
+  \frac{q_n}{2\,(2n+2)!} = \kappa\,\frac{6\sqrt6}{\sqrt\pi}\, 8^n n^{3/2}\bigl(1 + O(n^{-1/2})\bigr).
+\]
+\end{theorem}
+
+The first values are $p_n = 69$, $13605$, $5295465$, $3416931945$, \dots{} and $q_n = 1$, $193$, $75189$, $48513717$, \dots. Equivalently, $\log(1+\sqrt2)/\sqrt2 = (5 - \kappa)/8$, which is the form in which Cohen stated it~\cite{mo}.
+
+The continued fraction comes from the one of \cite{proofpi}, with $a_A(n) = 7n^2 + 17n + 7$ and $b_A(n) = 2n^2(2n-1)^2$: one has $a(n) = 4\,a_A(n + \frac12)$ and $b(n) = 16\, b_A(n + \frac12)$.
+
+\section{Strategy}
+
+The proof follows \cite{proofpi} step by step.
+\begin{enumerate}
+\item \textbf{Normalisation.} With $c_n = 2\,(2n)!$, the numbers $\Pi_n = p_{n-1}/c_n$ and $Q_n = q_{n-1}/c_n$ ($n \ge 0$) satisfy a recurrence whose generating-function form is a third-order equation: $M_3 Y = 0$ for $\Pi$ and $M_3 Y = -z/2$ for $Q$.
+\item \textbf{Factorisation.} $(4z+7)\,M_3 = (3 - 2\theta)\,M_2$ with an explicit second-order operator $M_2$.
+\item \textbf{An algebraic solution.} With $s = \sqrt{1-8z}$, the function
+\[
+  P(z) = \frac{9 - 6s - s^2}{4s^5}\sqrt{\frac{(1+s)(3+s)}{8}}
+\]
+satisfies $M_2 P = 0$, and $P = \sum_n \Pi_n z^n$.
+\item \textbf{A second solution, where $\log(1+\sqrt2)$ appears.} Variation of constants, with the function $\Psi(x) = \atanh x - x\,R(x^2)$ for an explicit rational $R$, gives an explicit $Q(z)$ with $M_2 Q = z(4z-7)/2$ and $Q = \sum_n Q_n z^n$. The constant $\kappa$ is forced at $z = 0$, where $\atanh(1/\sqrt2) = \log(1+\sqrt2)$ enters.
+\item \textbf{Singularity analysis.} $Q - \kappa P$ is \emph{even} in $s$, hence has no term in $(1-8z)^{-5/2}$ at $z = 1/8$, while $P \sim \frac{9\sqrt6}{16}(1-8z)^{-5/2}$. So $Q_n/\Pi_n \to \kappa$.
+\end{enumerate}
+Throughout, $\theta = z\,\dz$ and $D = \dz$.
+
+\section{Step 1: normalisation and a differential equation}
+
+\begin{lemma}\label{lem:norm}
+Let $c_n = 2\,(2n)!$ and, for $n \ge 0$, $\Pi_n = p_{n-1}/c_n$ and $Q_n = q_{n-1}/c_n$. Both sequences $y = \Pi$ and $y = Q$ satisfy, for $n \ge 2$,
+\begin{equation}\label{eq:normrec}
+  2n(2n-1)(2n-3)\, y_n = (2n-3)\,a(n-1)\, y_{n-1} + 16(n-1)(2n-1)^2\, y_{n-2}.
+\end{equation}
+Moreover $\Pi_0 = \frac12$, $\Pi_1 = \frac{69}{4}$, $Q_0 = 0$, $Q_1 = \frac14$, so that $-2y_1 + 69\,y_0$ equals $0$ for $y = \Pi$ and $-\frac12$ for $y = Q$.
+\end{lemma}
+
+\begin{proof}
+For $n \ge 2$, \eqref{eq:rec} at index $n-1$ reads $c_n y_n = a(n-1)\,c_{n-1}y_{n-1} + b(n-1)\,c_{n-2}y_{n-2}$. Divide by $c_{n-2}$, using $c_n/c_{n-2} = 2n(2n-1)(2n-2)(2n-3)$ and $c_{n-1}/c_{n-2} = (2n-2)(2n-3)$, and then by $2n - 2$; since $b(n-1)/(2n-2) = 16(n-1)(2n-1)^2$ this is \eqref{eq:normrec}. Finally $c_0 = 2$, $c_1 = 4$, $p_{-1} = 1$, $p_0 = 69$, $q_{-1} = 0$, $q_0 = 1$.
+\end{proof}
+
+Define the differential operator
+\begin{equation}\label{eq:M3}
+  M_3 = 2\theta(2\theta-1)(2\theta-3) \;-\; z\,(2\theta-1)\,a(\theta) \;-\; 16z^2(\theta+1)(2\theta+3)^2,
+\end{equation}
+where $a(\theta) = 28\theta^2 + 96\theta + 69$.
+
+\begin{lemma}\label{lem:M3}
+For a formal power series $Y = \sum_{n\ge0} y_n z^n$, the coefficient of $z^n$ in $M_3Y$ is $2n(2n-1)(2n-3)y_n - (2n-3)a(n-1)y_{n-1} - 16(n-1)(2n-1)^2y_{n-2}$ (with $y_{-1} = y_{-2} = 0$). Given a power series $h$ with $h(0) = 0$, the equation $M_3 Y = h$ has exactly one power series solution with a prescribed $y_0$. In particular $\sum \Pi_n z^n$ is the unique power series solution of $M_3Y = 0$ with $y_0 = \frac12$, and $\sum Q_nz^n$ is the unique power series solution of $M_3 Y = -z/2$ with $y_0 = 0$.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $z^n$ in $z^k f(\theta)Y$ is $f(n-k)\,y_{n-k}$, which gives the first statement. The leading coefficient $2n(2n-1)(2n-3)$ is non-zero for every $n \ge 1$, so $y_n$ is determined by $y_{n-1}$, $y_{n-2}$ and $[z^n]h$. The last statement is Lemma~\ref{lem:norm}: the coefficient of $z^1$ in $M_3Y$ is $-2y_1 + 69y_0$, and for $n \ge 2$ it vanishes by \eqref{eq:normrec}.
+\end{proof}
+
+\section{Step 2: factorisation of the operator}
+
+Define
+\begin{equation}\label{eq:M2}
+  M_2 = -14\theta(2\theta-1) + 3z(60\theta^2 + 232\theta + 161) + 12z^2(28\theta^2 + 88\theta + 61) + 64z^3(\theta+1)(2\theta+3).
+\end{equation}
+Using $\theta = zD$ and $\theta^2 = z^2D^2 + zD$, we have $M_2 = c_2 D^2 + c_1 D + c_0$ with
+\begin{align*}
+  c_2 &= 4z^2(z+1)(4z+7)(8z-1),\\
+  c_1 &= 2z(224z^3 + 696z^2 + 438z - 7),\\
+  c_0 &= 3z(64z^2 + 244z + 161).
+\end{align*}
+
+\begin{lemma}\label{lem:fact}
+$(4z+7)\,M_3 = (3 - 2\theta)\,M_2$.
+\end{lemma}
+
+\begin{proof}
+Since $(3 - 2\theta)z^k = z^k(3 - 2k - 2\theta)$,
+\begin{multline*}
+  (3-2\theta)M_2 = 14\theta(2\theta-1)(2\theta-3) - 3z(2\theta-1)(60\theta^2+232\theta+161) \\
+  - 12z^2(2\theta+1)(28\theta^2+88\theta+61) - 64z^3(\theta+1)(2\theta+3)^2.
+\end{multline*}
+The coefficients of $(4z+7)M_3 = 7M_3 + 4zM_3$ are:
+\begin{itemize}
+\item $z^0$: $14\theta(2\theta-1)(2\theta-3)$;
+\item $z^1$: $-7(2\theta-1)a(\theta) + 8\theta(2\theta-1)(2\theta-3) = -(2\theta-1)(180\theta^2 + 696\theta + 483)$;
+\item $z^2$: $-112(\theta+1)(2\theta+3)^2 - 4(2\theta-1)a(\theta) = -(672\theta^3 + 2448\theta^2 + 2520\theta + 732) = -12(2\theta+1)(28\theta^2+88\theta+61)$;
+\item $z^3$: $-64(\theta+1)(2\theta+3)^2$.
+\end{itemize}
+The two expressions agree.
+\end{proof}
+
+\begin{corollary}\label{cor:M2M3}
+Let $Y$ be analytic near $0$. If $M_2 Y = 0$ then $M_3 Y = 0$. If $M_2 Y = g$ with
+\[
+  g = \frac{z(4z-7)}{2},
+\]
+then $M_3 Y = -z/2$.
+\end{corollary}
+
+\begin{proof}
+$(3-2\theta)g = (3-2)\cdot\bigl(-\tfrac72 z\bigr) + (3-4)\cdot 2z^2 = -\tfrac z2(4z+7)$, and $4z + 7$ is not the zero function.
+\end{proof}
+
+\section{Step 3: an algebraic solution}
+
+\paragraph{Domain and branches.} Let
+\[
+  \Om = \mathbb{C} \setminus \bigl((-\infty, -1] \cup [1/8, +\infty)\bigr),
+\]
+a simply connected domain containing the disc $|z| < 1/8$ and the interval $I = (0, 1/8)$. On $\Om$ we put $s = \sqrt{1 - 8z}$ (principal root), so that $s$ is analytic with $\operatorname{Re} s > 0$, $z = (1-s^2)/8$ and $\dz s = -4/s$. On $\Om$, $s$ is real exactly when $z \in (-1, 1/8)$, and then $s \in (0, 3)$. We put
+\[
+  \rho_+ = \sqrt{\frac{(1+s)(3+s)}{8}}.
+\]
+If $(1+s)(3+s) = -c$ with $c \ge 0$, then $s = -2 \pm \sqrt{1-c}$ has negative real part; so $\rho_+$ is analytic on $\Om$ with $\operatorname{Re}\rho_+ > 0$. On $I$, where $0 < s < 1$, we also use
+\[
+  \rho_- = \sqrt{\frac{(1-s)(3-s)}{8}} > 0, \qquad \rho_-^2\rho_+^2 = \frac{(1-s^2)(9-s^2)}{64} = z(1+z).
+\]
+
+\begin{definition}
+On $\Om$, $P(z) = \dfrac{9 - 6s - s^2}{4s^5}\,\rho_+$. On $I$, $K(z) = \dfrac{9 + 6s - s^2}{4s^5}\,\rho_-$.
+\end{definition}
+
+Formally $K$ is obtained from $-P$ by $s \mapsto -s$.
+
+\begin{lemma}\label{lem:riccati}
+On $I$, $M_2 K = 0$ and $M_2 P = 0$. Consequently $M_2 P = 0$ on $\Om$.
+\end{lemma}
+
+\begin{proof}
+If $H$ does not vanish and $u = H'/H$, then $M_2 H = H\bigl(c_2(u' + u^2) + c_1u + c_0\bigr)$. From $\log P = \log(9-6s-s^2) - 5\log s + \frac12\log\bigl((1+s)(3+s)\bigr) + \text{const}$ and $\dz s = -4/s$,
+\[
+  u_P = \frac{P'}{P} = \frac{4\,(2s^4 + 28s^3 + 57s^2 - 90s - 135)}{s^2(s+1)(s+3)(s^2+6s-9)} ,
+\]
+and $u_K = K'/K$ is $u_P$ with $s$ replaced by $-s$. Substituting $z = (1-s^2)/8$ in $c_0, c_1, c_2$ and $u_P' = -\frac4s\frac{du_P}{ds}$, the expression $c_2(u_P' + u_P^2) + c_1u_P + c_0$ is a rational function of $s$ which is identically zero (a direct computation, see Section~\ref{sec:verif}). Since $c_0, c_1, c_2$ are even in $s$ and $\dz = -\frac4s\frac{d}{ds}$ is unchanged by $s \mapsto -s$, the same holds for $u_K$. Finally $M_2 P$ is analytic on the connected domain $\Om$ and vanishes on $I$.
+\end{proof}
+
+\begin{lemma}[Wronskian]\label{lem:wronski}
+On $I$,
+\[
+  W := K P' - K' P = -\frac{4z+7}{8\,s^7\rho_-\rho_+} = -\frac{4z+7}{8\,(1-8z)^{7/2} z^{1/2}(1+z)^{1/2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+$W = KP(u_P - u_K)$, with
+\[
+  KP = \frac{(s^2+6s-9)(s^2-6s-9)}{16 s^{10}}\,\rho_-\rho_+,
+\]
+\[
+  u_P - u_K = \frac{64\,s^3(s^2-15)}{(s^2-1)(s^2-9)(s^2-6s-9)(s^2+6s-9)} .
+\]
+Hence $W = 4(s^2-15)\rho_-\rho_+/\bigl(s^7(s^2-1)(s^2-9)\bigr)$. With $s^2 - 15 = -2(4z+7)$, $s^2 - 1 = -8z$, $s^2 - 9 = -8(1+z)$ and $\rho_-^2\rho_+^2 = z(1+z)$ this is the stated formula.
+\end{proof}
+
+\begin{proposition}\label{prop:P}
+$P$ is analytic in $|z| < 1/8$ and $P(z) = \sum_{n\ge0}\Pi_n z^n$.
+\end{proposition}
+
+\begin{proof}
+$P$ is analytic on $\Om \supset \{|z| < 1/8\}$, and $M_3P = 0$ by Lemma~\ref{lem:riccati} and Corollary~\ref{cor:M2M3}. At $z = 0$, $s = 1$ and $P(0) = \frac{2}{4}\cdot 1 = \frac12 = \Pi_0$. Conclude by Lemma~\ref{lem:M3}.
+\end{proof}
+
+\begin{remark}
+$P$ is algebraic of degree $4$ over $\mathbb{Q}(z)$:
+\[
+  16(1-8z)^{10}P^4 - 4(1+4z)(1-8z)^5(1 + 74z - 8z^2)\,P^2 + z(1+z)(16z^2+104z+7)^2 = 0 .
+\]
+With $z = \tau^2(1-\tau^2)/(2-\tau^2)^2$ one has $s = (3\tau^2 - 2)/(2 - \tau^2)$, $\rho_+ = \tau/(2-\tau^2)$ and
+\[
+  P = \frac{\tau\,(2-\tau^2)^2(9\tau^4 - 36\tau^2 + 28)}{2\,(3\tau^2-2)^5}.
+\]
+Numerically, $2\cdot4^n\Pi_n = 4^n p_{n-1}/(2n)!$ is an integer: $1, 138, 9070, 470708, 21694806, \dots$ (checked for $n \le 400$; not needed for the proof).
+\end{remark}
+
+\section{Step 4: a second solution, where \texorpdfstring{$\log(1+\sqrt2)$}{log(1+sqrt2)} appears}
+
+\begin{definition}
+For $w \in \mathbb{C}\setminus[1, +\infty)$ let
+\[
+  T(w) = \sum_{k \ge 0} \frac{w^k}{2k+1} = \frac{\atanh\sqrt w}{\sqrt w}
+  \quad\text{(continued analytically)},
+\]
+\[
+  R(w) = \frac{75w^2 - 134w + 57}{8(1-w)(3w^2 - 12w + 7)} ,
+\]
+and for real $x$ with $|x| < 1$ and $3x^4 - 12x^2 + 7 \ne 0$ let $\Psi(x) = \atanh x - x\,R(x^2)$.
+\end{definition}
+
+The function $T$ is analytic on $\mathbb{C}\setminus[1,+\infty)$, and $R$ has poles at $w = 1$ and at the two real roots $2 \pm \sqrt{15}/3$ ($\approx 0.709$ and $3.29$) of $3w^2 - 12w + 7$. For $0 < x < 1$,
+\begin{equation}\label{eq:xPsi}
+  x\,\Psi(x) = x^2\bigl(T(x^2) - R(x^2)\bigr).
+\end{equation}
+Since $\atanh x = \frac12\log\frac{1+x}{1-x}$ and $\frac{1 + 1/\sqrt2}{1 - 1/\sqrt2} = (1+\sqrt2)^2$, we have
+\begin{equation}\label{eq:Thalf}
+  T\bigl(\tfrac12\bigr) = \sqrt2\,\atanh\tfrac{1}{\sqrt2} = \sqrt2\,\log(1+\sqrt2).
+\end{equation}
+
+On $I$ let
+\[
+  u = \sqrt{\frac{1-s}{3-s}} \in \bigl(0, \tfrac{1}{\sqrt3}\bigr), \qquad v = \sqrt{\frac{1+s}{3+s}} \in \bigl(\tfrac{1}{\sqrt3}, \tfrac{1}{\sqrt2}\bigr),
+\]
+so that $(3-s)u = 2\sqrt2\,\rho_-$ and $(3+s)v = 2\sqrt2\,\rho_+$. The values $u^2 < \frac13$ and $v^2 < \frac12$ avoid the poles of $R$.
+
+\begin{lemma}\label{lem:psi}
+$\displaystyle \Psi'(x) = -\frac{(3x^2-1)(9x^4 - 6x^2 - 1)(11x^4 - 16x^2 + 7)}{8(1-x^2)^2(3x^4 - 12x^2 + 7)^2}$, and on $I$:
+\[
+  \dz\Psi(u) = \frac{(7-4z)(s^2+6s-9)}{16\sqrt2\,(4z+7)^2\rho_-},
+  \qquad
+  \dz\Psi(v) = \frac{(7-4z)(s^2-6s-9)}{16\sqrt2\,(4z+7)^2\rho_+}.
+\]
+Consequently, with
+\[
+  \alpha = -4\sqrt2\,\Psi(u), \qquad \beta = 4\sqrt2\,\Psi(v) + \kappa ,
+\]
+we have $\alpha' = -gP/(c_2W)$ and $\beta' = gK/(c_2W)$ on $I$.
+\end{lemma}
+
+\begin{proof}
+The formula for $\Psi'$ is a routine differentiation. Put $x = u$, so $x^2 = (1-s)/(3-s)$. Then
+\[
+  1 - x^2 = \frac{2}{3-s}, \quad 3x^2 - 1 = \frac{-2s}{3-s}, \quad 9x^4 - 6x^2 - 1 = \frac{2(s^2+6s-9)}{(3-s)^2},
+\]
+\[
+  11x^4 - 16x^2 + 7 = \frac{2(s^2+13)}{(3-s)^2}, \quad 3x^4 - 12x^2 + 7 = \frac{2(15-s^2)}{(3-s)^2},
+\]
+so $\Psi'(u) = s(3-s)(s^2+6s-9)(s^2+13)/\bigl(16(15-s^2)^2\bigr)$. From $\frac{d}{ds}u^2 = -\frac{2}{(3-s)^2}$ and $\dz s = -\frac4s$ we get $\dz u = \frac{4}{s\,u\,(3-s)^2}$, hence
+\[
+  \dz\Psi(u) = \frac{(s^2+6s-9)(s^2+13)}{4\,(3-s)u\,(15-s^2)^2} = \frac{(7-4z)(s^2+6s-9)}{8\,(3-s)u\,(4z+7)^2},
+\]
+using $s^2 + 13 = 2(7-4z)$ and $15 - s^2 = 2(4z+7)$; and $(3-s)u = 2\sqrt2\rho_-$. For $x = v$, $x^2 = (1+s)/(3+s)$: this is the previous situation with $s$ replaced by $-s$ (the computation used only the relation between $x^2$ and $s$ and the formula $\dz s = -4/s$, which is unchanged by $s \mapsto -s$). It gives $\dz\Psi(v) = (7-4z)(s^2-6s-9)/\bigl(8(3+s)v(4z+7)^2\bigr)$ and $(3+s)v = 2\sqrt2\rho_+$.
+
+For the consequence: $c_2 = -4z^2(1+z)(4z+7)s^2$, so by Lemma~\ref{lem:wronski} and $\rho_-^2\rho_+^2 = z(1+z)$,
+\[
+  c_2W = \frac{z^2(1+z)(4z+7)^2}{2s^5\rho_-\rho_+} = \frac{z(4z+7)^2\rho_-\rho_+}{2s^5}.
+\]
+Therefore
+\begin{align*}
+  -\frac{gP}{c_2W} &= -\frac{z(4z-7)}{2}\cdot\frac{(9-6s-s^2)\rho_+}{4s^5}\cdot\frac{2s^5}{z(4z+7)^2\rho_-\rho_+}\\
+  &= -\frac{(7-4z)(s^2+6s-9)}{4(4z+7)^2\rho_-} = -4\sqrt2\,\dz\Psi(u),\\
+  \frac{gK}{c_2W} &= \frac{z(4z-7)}{2}\cdot\frac{(9+6s-s^2)\rho_-}{4s^5}\cdot\frac{2s^5}{z(4z+7)^2\rho_-\rho_+}\\
+  &= \frac{(7-4z)(s^2-6s-9)}{4(4z+7)^2\rho_+} = 4\sqrt2\,\dz\Psi(v). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{definition}
+For $\sigma \in \{s, -s\}$ put $w(\sigma) = (1-\sigma)/(3-\sigma)$ and
+\[
+  G(\sigma) = -\frac{(9 + 6\sigma - \sigma^2)(1-\sigma)}{2\sigma^5}\Bigl(T\bigl(w(\sigma)\bigr) - R\bigl(w(\sigma)\bigr)\Bigr).
+\]
+On $\Om$ let
+\[
+  Q(z) = G(s) + G(-s) + \kappa\,P(z), \qquad \kappa = 5 - 4\sqrt2\log(1+\sqrt2).
+\]
+\end{definition}
+
+So $G(s)$ involves $w_1 = w(s) = (1-s)/(3-s) = u^2$ and $G(-s)$ involves $w_2 = w(-s) = (1+s)/(3+s) = v^2$.
+
+\begin{lemma}\label{lem:Qanal}
+$Q$ is analytic on $\Om$, and on $I$, $Q = \alpha K + \beta P$.
+\end{lemma}
+
+\begin{proof}
+The maps $s \mapsto w_1, w_2$ are real Möbius transformations, so $w_1$ and $w_2$ are real only when $s$ is real, that is for $z \in (-1, 1/8)$, where $s \in (0,3)$, $w_1 \in (-\infty, \frac13)$ and $w_2 \in (\frac13, \frac23)$. Hence $w_1$ and $w_2$ avoid $[1, +\infty)$ and the poles $2 \pm \sqrt{15}/3$ of $R$, so $T(w_j)$ and $R(w_j)$ are analytic on $\Om$ (the pole $s = 3$ of $w_1$ corresponds to $z = -1 \notin \Om$). Also $s \neq 0$, and $P$ is analytic (Lemma~\ref{lem:riccati}).
+
+On $I$, by \eqref{eq:xPsi} and $K = (9+6s-s^2)(3-s)u/(8\sqrt2 s^5)$,
+\[
+  \alpha K = -\frac{(9+6s-s^2)(3-s)}{2s^5}\,u\Psi(u) = -\frac{(9+6s-s^2)(3-s)w_1}{2s^5}\bigl(T(w_1) - R(w_1)\bigr) = G(s),
+\]
+since $(3-s)w_1 = 1 - s$. In the same way, with $P = (9-6s-s^2)(3+s)v/(8\sqrt2s^5)$ and $(3+s)w_2 = 1+s$, $(\beta - \kappa)P = \frac{(9-6s-s^2)(1+s)}{2s^5}\bigl(T(w_2) - R(w_2)\bigr) = G(-s)$.
+\end{proof}
+
+\begin{proposition}\label{prop:MQ}
+$M_2 Q = g = z(4z-7)/2$ on $\Om$.
+\end{proposition}
+
+\begin{proof}
+On $I$, $Q = \alpha K + \beta P$ with $\alpha' = -gP/(c_2W)$ and $\beta' = gK/(c_2W)$ (Lemma~\ref{lem:psi}). Hence
+\[
+  \alpha' K + \beta' P = 0, \qquad \alpha'K' + \beta'P' = \frac{g\,(KP' - K'P)}{c_2W} = \frac{g}{c_2}.
+\]
+Differentiating the first relation gives $\alpha''K + \beta''P = -(\alpha'K' + \beta'P')$. Using $M_2K = M_2P = 0$,
+\[
+  M_2Q = c_2\bigl(2(\alpha'K' + \beta'P') + \alpha''K + \beta''P\bigr) + c_1(\alpha'K + \beta'P) = c_2(\alpha'K' + \beta'P') = g .
+\]
+Both $M_2Q$ and $g$ are analytic on $\Om$ (Lemma~\ref{lem:Qanal}) and agree on $I$.
+\end{proof}
+
+\begin{lemma}\label{lem:Q0}
+$Q(0) = 0$.
+\end{lemma}
+
+\begin{proof}
+At $z = 0$ we have $s = 1$, $w_1 = 0$, $w_2 = \frac12$. The factor $1 - s$ gives $G(1) = 0$. Next $R(\frac12) = \frac{75/4 - 67 + 57}{8\cdot\frac12\cdot\frac74} = \frac54$, so by \eqref{eq:Thalf}
+\[
+  G(-1) = -\frac{(9-6-1)\cdot 2}{2\cdot(-1)}\Bigl(T(\tfrac12) - \tfrac54\Bigr) = 2\sqrt2\log(1+\sqrt2) - \frac52 .
+\]
+With $P(0) = \frac12$: $Q(0) = 2\sqrt2\log(1+\sqrt2) - \frac52 + \frac\kappa2 = 0$.
+\end{proof}
+
+\begin{proposition}\label{prop:Q}
+$Q(z) = \sum_{n\ge0} Q_n z^n$ in $|z| < 1/8$.
+\end{proposition}
+
+\begin{proof}
+$Q$ is analytic in $|z| < 1/8 \subset \Om$, satisfies $M_2Q = g$ (Proposition~\ref{prop:MQ}), hence $M_3Q = -z/2$ (Corollary~\ref{cor:M2M3}), and $Q(0) = 0$ (Lemma~\ref{lem:Q0}). Conclude by Lemma~\ref{lem:M3}.
+\end{proof}
+
+\section{Step 5: behaviour at \texorpdfstring{$z = 1/8$}{z = 1/8} and end of the proof}
+
+\begin{lemma}\label{lem:local}
+There are $\delta > 0$ and functions $f$, $h$, analytic in $|\sigma| < \delta$, such that for $z \in \Om$ near $1/8$, with $s = \sqrt{1-8z}$,
+\[
+  P(z) = s^{-5} f(s), \quad f(0) = \frac{9}{4}\sqrt{\frac38} = \frac{9\sqrt6}{16},
+  \qquad\text{and}\qquad
+  Q(z) - \kappa P(z) = s^{-4}\,h(s^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Near $s = 0$, $(1+s)(3+s)$ is close to $3$, so $f(s) = \frac14(9 - 6s - s^2)\rho_+$ is analytic with $f(0) = \frac94\sqrt{3/8}$. Next, $w(\sigma) = (1-\sigma)/(3-\sigma)$ is analytic near $\sigma = 0$ with $w(0) = \frac13$, where $T$ and $R$ are analytic; so $G(\sigma) = \sigma^{-5}k(\sigma)$ with $k$ analytic near $0$. Then
+\[
+  Q - \kappa P = G(s) + G(-s) = s^{-5}\bigl(k(s) - k(-s)\bigr),
+\]
+and $k(s) - k(-s)$ is an odd analytic function, of the form $s\,h(s^2)$.
+\end{proof}
+
+This is the key point: the term $s^{-5}$ of $G(s)$ and of $G(-s)$ cancel, and the whole singular part of order $(1-8z)^{-5/2}$ of $Q$ is carried by $\kappa P$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Propositions~\ref{prop:P} and~\ref{prop:Q}, $P$ and $Q$ are the generating functions of $(\Pi_n)$ and $(Q_n)$. Both are analytic on $\Om$, which contains a $\Delta$-domain at $1/8$, i.e.\ a set $\{|z| < R,\ z \neq 1/8,\ |\arg(z - 1/8)| > \varphi\}$ with $1/8 < R < 1$ and $0 < \varphi < \pi/2$. By Lemma~\ref{lem:local}, in this domain near $1/8$,
+\[
+  P(z) = \frac{9\sqrt6}{16}(1-8z)^{-5/2} + O\bigl((1-8z)^{-2}\bigr),
+  \qquad Q(z) - \kappa P(z) = O\bigl((1-8z)^{-2}\bigr).
+\]
+By the transfer theorems of Flajolet and Odlyzko \cite{FO, FS}, $[z^n](1-8z)^{-5/2} = 8^nn^{3/2}/\Gamma(\frac52)\,(1 + O(1/n))$ and $[z^n]\,O((1-8z)^{-2}) = O(8^nn)$. Since $\frac{9\sqrt6}{16}/\Gamma(\frac52) = \frac{9\sqrt6}{16}\cdot\frac{4}{3\sqrt\pi} = \frac{3\sqrt6}{4\sqrt\pi}$,
+\[
+  \Pi_n = \frac{3\sqrt6}{4\sqrt\pi}\,8^nn^{3/2}\bigl(1 + O(n^{-1/2})\bigr), \qquad Q_n = \kappa\,\Pi_n + O(8^nn).
+\]
+Since $p_n = c_{n+1}\Pi_{n+1} = 2(2n+2)!\,\Pi_{n+1}$, $q_n = 2(2n+2)!\,Q_{n+1}$ and $8\cdot\frac{3\sqrt6}{4\sqrt\pi} = \frac{6\sqrt6}{\sqrt\pi}$, we obtain the asymptotic formulas of the theorem, and
+\[
+  \frac{p_n}{q_n} = \frac{\Pi_{n+1}}{Q_{n+1}} = \frac{1}{\kappa + O(n^{-1/2})} \longrightarrow \frac1\kappa = \frac{1}{5 - 4\sqrt2\log(1+\sqrt2)}. \qedhere
+\]
+\end{proof}
+
+\section{Remarks}
+
+\paragraph{Where $\log(1+\sqrt2)$ comes from.} In $Q = \alpha K + \beta P$, the constant of integration in $\alpha = -4\sqrt2\Psi(u)$ must be $0$: near $z = 0$, $K$ behaves like $z^{1/2}$ and $u$ like $\sqrt{2z}$, and only an odd function of $u$ times $K$ is analytic at $0$. The constant in $\beta$ is then forced by $Q(0) = 0$, where $v = 1/\sqrt2$ and $\atanh(1/\sqrt2) = \log(1+\sqrt2)$. At $z = 1/8$ both $u$ and $v$ tend to $1/\sqrt3$, the two values of $\Psi$ cancel, and only $\kappa$ survives. The same happened in \cite{proofpi} with $\arctan 1 = \pi/4$: $\pi - 3 = 4\arctan 1 - 3$, while here $\kappa = 5 - 4\sqrt2\atanh(1/\sqrt2)$.
+
+\paragraph{Relation with the proof for $1/(\pi-3)$.} Let $L_2$, $H_1$, $H_2$ be the operator and the two algebraic solutions of \cite{proofpi}. Then $M_2 = 2\,z^{1/2}L_2\,z^{-1/2}$, $K = \frac12 z^{1/2}H_1$ and $P = -\frac12 z^{1/2}H_2$: the shift $n \mapsto n + \frac12$ selects the solutions with exponent $-\frac12$ at $z = 0$ of the same equation. The square root $z^{1/2}$ turns the arctangent of \cite{proofpi} into an inverse hyperbolic tangent. The algebraic relation of the Remark after Proposition~\ref{prop:P} is the one of \cite{proofpi} with $H = -2z^{-1/2}P$.
+
+\paragraph{How the proof was found.} We normalised by $2\,(2n)!$ (the half-integer analogue of $(2n+1)!/4^n$ in \cite{proofpi}), recognised the recurrence of $\Pi_n$ as the exponent-$(-\frac12)$ part of the operator of \cite{proofpi}, identified $P$ with $-\frac12z^{1/2}H_2$, and integrated the variation-of-constants formulas in the rational parameters $u$ and $v$.
+
+\section{Computer verification}\label{sec:verif}
+
+The script \path{proof/check_A_half.py} of the repository~\cite{repo} (SymPy) checks every identity above exactly, with rational arithmetic and rational functions of $s$, and no floating-point step (45 checks, all passed):
+\begin{itemize}
+\item Lemmas~\ref{lem:norm}, \ref{lem:M3}, \ref{lem:fact} and Corollary~\ref{cor:M2M3}: the normalised recurrence, the operators and the factorisation.
+\item Lemma~\ref{lem:riccati}: the Riccati identities for $u_P$ and $u_K$; Lemma~\ref{lem:wronski}: the Wronskian.
+\item Lemma~\ref{lem:psi}: $\Psi'$, the two derivative identities and the two identities $\alpha' = -gP/(c_2W)$, $\beta' = gK/(c_2W)$, as rational identities in $s$.
+\item A second route to Proposition~\ref{prop:MQ}, without variation of constants: using only $2wT'(w) + T(w) = 1/(1-w)$, $M_3$ and $M_2$ are applied directly to $G(s)$; the coefficient of $T(w_1)$ vanishes and the remaining rational functions $B(s)$ satisfy $B(s) + B(-s) = -z/2$ and $= g$ respectively. Also $M_3P = M_3K = 0$ directly.
+\item Propositions~\ref{prop:P} and~\ref{prop:Q}: the power series of $P$ and $Q$ are computed with rational coefficients, keeping $\lambda = T(\frac12) = \sqrt2\log(1+\sqrt2)$ as a symbol; the part in $\lambda$ cancels and the series equal $\sum\Pi_nz^n$ and $\sum Q_nz^n$ exactly for $n < 60$.
+\item Lemma~\ref{lem:Q0}, the value $f(0) = 9\sqrt6/16$ and the constant $3\sqrt6/(4\sqrt\pi)$.
+\end{itemize}
+Independent numerical checks, in the same script:
+\begin{itemize}
+\item $p_{1000}/q_{1000}$ agrees with $1/\kappa$ to $912$ digits.
+\item Richardson extrapolation of $\Pi_n/(8^nn^{3/2})$ and $Q_n/(8^nn^{3/2})$ computed from the recurrence ($n \le 2025$), without the closed forms, gives $\frac{3\sqrt6}{4\sqrt\pi}$ and $\kappa\frac{3\sqrt6}{4\sqrt\pi}$ to $36$ digits.
+\item \emph{Branches.} Integrating $M_2Y = g$ and $M_2Y = 0$ numerically from $z = 0.05$ along paths in $\Om$ to nine points (among them $-0.95$, $0.12$, $0.6 - 0.7i$, $2 + 0.5i$, $-3 \pm 0.2i$) reproduces $Q$ and $P$, as given by the formulas with principal branches, to a relative error of at most $2\cdot10^{-10}$.
+\end{itemize}
+
+\section*{Acknowledgments}
+We thank Henri Cohen for suggesting the shifted continued fraction. The computations and part of the analysis were done with the help of Claude (Anthropic).
+
+\begin{thebibliography}{9}
+\bibitem{FO} P.~Flajolet, A.~Odlyzko, \emph{Singularity analysis of generating functions}, SIAM J.\ Discrete Math.\ \textbf{3} (1990), 216--240.
+\bibitem{FS} P.~Flajolet, R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009, Chapter VI.
+\bibitem{proofpi} M.~EL HMISSI, \emph{A proof that $1/(\pi-3) = 7 + 2/(31 + 72/(69 + \cdots))$}, Zenodo, 2026, doi:10.5281/zenodo.24847539.
+\bibitem{mo} H.~Cohen, comment on the MathOverflow question 518279, \emph{Are these continued fractions for $1/(\pi-3)$, $2/\log(27/16)$ and $3/\log(1024/729)$ known?}, 2026, \url{https://mathoverflow.net/q/518279}.
+\bibitem{repo} M.~EL HMISSI, \emph{gpu-pcf-conjectures: three continued fractions found by GPU search, all three proved}, Zenodo, 2026, doi:10.5281/zenodo.24485588 (all versions).
+\bibitem{cohen} H.~Cohen, \emph{Parametric continued fractions for $\pi^2$, $\zeta(3)$, and other constants}, arXiv:2304.11727 (2023).
+\end{thebibliography}
+
+\end{document}

@@ -6,6 +6,8 @@ DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](h
 
 **A est démontrée (4 décembre 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) est désormais un théorème : voir [Démonstration de A](#démonstration-de-a-4-décembre-2026).
 
+**A½ est démontrée (5 décembre 2026).** Le décalage de A proposé par Henri Cohen, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), est aussi un théorème, par la même méthode : voir [plus bas](#la-fraction-décalée-dhenri-cohen-démontrée-le-5-décembre-2026).
+
 Trois fractions continues polynomiales trouvées par une recherche sur GPU. Chacune coïncide avec une forme close sur environ 220 chiffres, et aucune ne figure dans les références et la base de données que nous avons consultées. Les trois sont maintenant démontrées.
 
 **Mise à jour (28 novembre 2026).** B et B' sont maintenant **démontrées** : ce sont les cas k = 2 et k = 3 d'une famille infinie qui vient de la fraction continue d'Euler d'une série simple (voir [plus bas](#mise-à-jour--b-et-b-sont-démontrées-une-famille-infinie)). A, pour 1/(π − 3), n'a pas cette structure ; elle a été démontrée le 4 décembre 2026 par une autre méthode (voir [plus bas](#démonstration-de-a-4-décembre-2026)). Question sur MathOverflow : [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
@@ -64,15 +66,23 @@ k = 2 donne B (L₂ = ln(27/16)), k = 3 donne B' (L₃ = ln(1024/729)), k = 4 do
 
 **Ce que cela veut dire.** B et B' sont des conséquences élémentaires d'une méthode classique (Euler, 1748) : elles ne sont pas nouvelles au sens profond, et nous n'avions pas repéré la famille avant cette mise à jour. A ne rentre pas dans ce cadre : pas de « queues » polynomiales de degré 2, numérateurs p(n) à grands facteurs premiers (les plus grands : 73, 347, 6 311, 27 953, … contre 3, 5, 7, 7, … pour B), et aucune combinaison u·p(n) + v·q(n) avec |u|, |v| ≤ 12 n'a que de petits facteurs premiers. A était la question ouverte ; elle est démontrée par une autre méthode (voir [Démonstration de A](#démonstration-de-a-4-décembre-2026)). La famille et son identification avec la fraction continue d'Euler ont été trouvées avec l'aide de Claude.
 
-## A décalée : une fraction continue pour log(1+√2)/√2 (Henri Cohen)
+## La fraction décalée d'Henri Cohen (démontrée le 5 décembre 2026)
 
 Sur MathOverflow (28 novembre 2026), Henri Cohen a confirmé qu'il ne connaît pas A, et a signalé que le décalage désormais standard n → n + 1/2 transforme A en une fraction continue pour log(1+√2)/√2. En coefficients entiers :
 
 | | a(n) | b(n) | Valeur | Statut |
 | --- | --- | --- | --- | --- |
-| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | conjecture (A décalée, suggérée par H. Cohen) ; la méthode de la démonstration de A devrait s'appliquer, pas encore fait |
+| **A½** | 28n² + 96n + 69 | 32n²(2n + 1)² | 1 / (5 − 4√2 · log(1 + √2)) | démontrée (5 décembre 2026) ; A décalée, suggérée par H. Cohen |
 
-Elle coïncide avec la forme close sur 218 chiffres (`verifier_formules.py`).
+Elle coïncide avec la forme close sur 218 chiffres (`verifier_formules.py`), et elle est démontrée par la méthode de la démonstration de A : [note/EL_HMISSI_proof_log_fr.pdf](note/EL_HMISSI_proof_log_fr.pdf) (9 pages, source LaTeX [note/proof_log_fr.tex](note/proof_log_fr.tex)) ; version anglaise : [note/EL_HMISSI_proof_log.pdf](note/EL_HMISSI_proof_log.pdf) ([note/proof_log.tex](note/proof_log.tex)).
+
+En bref (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)) :
+
+1. Π(n) = p(n − 1)/(2 · (2n)!) a pour série génératrice la fonction algébrique (9 − 6s − s²)/(4s⁵) · √((1 + s)(3 + s)/8). C'est l'autre solution algébrique de l'équation de A, celle d'exposant −1/2 en z = 0 : le décalage n → n + 1/2 la sélectionne.
+2. La série génératrice de Q(n) = q(n − 1)/(2 · (2n)!) s'obtient par variation des constantes, avec argth à la place de arctan. log(1 + √2) apparaît en z = 0, par argth(1/√2) = log(1 + √2).
+3. En z = 1/8, la différence des deux séries génératrices, Q − κP, est paire en s : tout le terme en (1 − 8z)^(−5/2) de Q vaut κ fois celui de P. L'analyse de singularité donne p(n)/q(n) → 1/κ.
+
+[proof/check_A_half.py](proof/check_A_half.py) (SymPy, environ 10 s) vérifie chaque identité de la note en arithmétique exacte, y compris par une seconde voie sans variation des constantes et par les séries exactes pour n < 60, et ajoute des contrôles numériques (912 chiffres à n = 1000, branches, constantes de croissance) : 45 vérifications. Ses messages sont en anglais.
 
 ## Vérifications de nouveauté (et leurs limites)
 
@@ -83,7 +93,7 @@ Elle coïncide avec la forme close sur 218 chiffres (`verifier_formules.py`).
   - fraction de la base dont la limite vaut (p + qV)/(r + sV), entiers jusqu'à 1 000 : **aucune** pour B et B'. Pour A, 24 fractions de la base sont dans ce cas, mais seulement parce que ce sont d'autres formules pour π, et 1/(π − 3) est une transformation de π.
 - Formes canoniques LIReC (haut, bas) : A `[[8,-8,2,0,0],[49,140,79,-30,-21]]` ; B `[[-16,16,-4,0,0],[100,20,-29,-3,12]]` ; B' `[[-36,36,-9,0,0],[400,240,-124,-48,27]]`.
 
-**Limites.** La base publique LIReC est une sélection, et la littérature sur les fractions continues est vaste. L'absence dans ces sources est un indice de nouveauté, pas une preuve. Corrections et références bienvenues. Mise à jour : B et B' ont ensuite été démontrées par la fraction continue d'Euler (voir plus haut) ; A a été démontrée le 4 décembre 2026 (voir plus haut).
+**Limites.** La base publique LIReC est une sélection, et la littérature sur les fractions continues est vaste. L'absence dans ces sources est un indice de nouveauté, pas une preuve. Corrections et références bienvenues. Mise à jour : B et B' ont ensuite été démontrées par la fraction continue d'Euler (voir plus haut) ; A a été démontrée le 4 décembre 2026, et A½ le 5 décembre 2026 (voir plus haut).
 
 ## Comment elles ont été trouvées
 
@@ -105,6 +115,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **4 décembre 2026** : version 1.3.0 ([10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169)), avec une courte note en PDF sur A ([note/](note/)).
 - **4 décembre 2026** : version 1.3.1 ([10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622)), avec une version française de la note.
 - **4 décembre 2026** : A démontrée. Version 2.0.0 ([10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539)), avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/](proof/)).
+- **5 décembre 2026** : A½, le décalage de A suggéré par Henri Cohen, démontrée par la même méthode. Version 2.1.0, avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_A_half.py](proof/check_A_half.py)).
 
 ## Comment citer
 
