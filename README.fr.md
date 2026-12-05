@@ -4,7 +4,7 @@
 
 DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.1.0 (démonstration de A½) : [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (démonstration de A) : [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1 : [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0 : [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
-**A est démontrée (4 décembre 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) est désormais un théorème : voir [Démonstration de A](#démonstration-de-a-4-décembre-2026).
+**A est démontrée (4 décembre 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) est désormais un théorème : voir [Démonstration de A](#démonstration-de-a-4-décembre-2026). La démonstration a aussi sa propre fiche, comme prépublication : [10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297).
 
 **A½ est démontrée (5 décembre 2026).** Le décalage de A proposé par Henri Cohen, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), est aussi un théorème, par la même méthode : voir [plus bas](#la-fraction-décalée-dhenri-cohen-démontrée-le-5-décembre-2026).
 
@@ -32,7 +32,7 @@ Convention (celle de la Ramanujan Machine et de LIReC) : V = a(0) + b(1)/(a(1) +
 
 ## Démonstration de A (4 décembre 2026)
 
-A est démontrée : p(n)/q(n) → 1/(π − 3). Démonstration : [note/EL_HMISSI_proof_pi_fr.pdf](note/EL_HMISSI_proof_pi_fr.pdf) (en français, source [note/proof_pi_fr.tex](note/proof_pi_fr.tex)) ; version anglaise, qui fait référence : [note/EL_HMISSI_proof_pi.pdf](note/EL_HMISSI_proof_pi.pdf) ([note/proof_pi.tex](note/proof_pi.tex)).
+A est démontrée : p(n)/q(n) → 1/(π − 3). Démonstration : [note/EL_HMISSI_proof_pi_fr.pdf](note/EL_HMISSI_proof_pi_fr.pdf) (en français, source [note/proof_pi_fr.tex](note/proof_pi_fr.tex)) ; version anglaise, qui fait référence : [note/EL_HMISSI_proof_pi.pdf](note/EL_HMISSI_proof_pi.pdf) ([note/proof_pi.tex](note/proof_pi.tex)). Fiche à part, comme prépublication (les deux PDF) : [10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297).
 
 La démonstration comporte cinq étapes (θ = z d/dz) :
 
@@ -116,6 +116,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **4 décembre 2026** : version 1.3.1 ([10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622)), avec une version française de la note.
 - **4 décembre 2026** : A démontrée. Version 2.0.0 ([10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539)), avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/](proof/)).
 - **5 décembre 2026** : A½, le décalage de A suggéré par Henri Cohen, démontrée par la même méthode. Version 2.1.0 ([10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092)), avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_A_half.py](proof/check_A_half.py)).
+- **5 décembre 2026** : la démonstration de A a aussi sa propre fiche Zenodo, comme prépublication avec les deux PDF ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 
 ## Comment citer
 
