@@ -1,4 +1,6 @@
-# gpu-pcf-conjectures (en français)
+# Nouveau théorème : 1/(π − 3) = 7 + 2/(31 + 72/(69 + ⋯))
+
+Dépôt `new-theorem-1-over-pi-minus-3`, anciennement `gpu-pcf-conjectures` (renommé le 5 décembre 2026 ; les anciens liens redirigent ici).
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
@@ -144,6 +146,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **5 décembre 2026** : A½, le décalage de A suggéré par Henri Cohen, démontrée par la même méthode. Version 2.1.0 ([10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092)), avec la démonstration en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_A_half.py](proof/check_A_half.py)).
 - **5 décembre 2026** : la démonstration de A a aussi sa propre fiche Zenodo, comme prépublication avec les deux PDF ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 - **5 décembre 2026** : [figures](#figures) des séries génératrices, de la convergence et des facteurs premiers, et un schéma de la démonstration.
+- **5 décembre 2026** : le dépôt est renommé `new-theorem-1-over-pi-minus-3` (anciennement `gpu-pcf-conjectures`), puisque toutes ses formules sont maintenant des théorèmes. Les anciens liens redirigent ici ; les DOI ne changent pas.
 
 ## Comment citer
 

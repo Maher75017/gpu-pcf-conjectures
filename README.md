@@ -1,4 +1,6 @@
-# gpu-pcf-conjectures
+# New theorem: 1/(π − 3) = 7 + 2/(31 + 72/(69 + ⋯))
+
+Repository `new-theorem-1-over-pi-minus-3`, formerly `gpu-pcf-conjectures` (renamed on 5 December 2026; old links redirect here).
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
@@ -171,6 +173,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **5 December 2026**: A½, the shift of A suggested by Henri Cohen, proved by the same method. Version 2.1.0 ([10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092)), with the proof in English and French ([note/](note/)) and its checks ([proof/check_A_half.py](proof/check_A_half.py)).
 - **5 December 2026**: the proof of A also gets its own Zenodo record, as a preprint with both PDFs ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 - **5 December 2026**: [figures](#figures) of the generating functions, the convergence and the prime factors, and a diagram of the proof.
+- **5 December 2026**: the repository is renamed `new-theorem-1-over-pi-minus-3` (formerly `gpu-pcf-conjectures`), since every formula in it is now a theorem. Old links redirect here; the DOIs do not change.
 
 ## How to cite
 

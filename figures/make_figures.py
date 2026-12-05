@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures of gpu-pcf-conjectures (Maher EL HMISSI, 2026).
+"""Figures of new-theorem-1-over-pi-minus-3 (Maher EL HMISSI, 2026).
 
     python3 make_figures.py      # writes fig0..fig4 (PNG) next to this file
 
@@ -19,7 +19,8 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-CREDIT = "Maher EL HMISSI, 2026  ·  github.com/Maher75017/gpu-pcf-conjectures"
+CREDIT = ("Maher EL HMISSI, 2026  ·  "
+          "github.com/Maher75017/new-theorem-1-over-pi-minus-3")
 GREY = "#6b6b6b"
 COLORS = {"A": "#1f4e79", "A½": "#6fa8dc", "B": "#9c4a1a", "B′": "#e69f00"}
 
@@ -161,7 +162,7 @@ def fig_relief():
              "blows up only at z = 1/8.", va="top", fontsize=10)
     fig.text(0.02, 0.86, r"$G(z)=\frac{9+6s-s^2}{2s^5}\sqrt{\frac{3-s}{1+s}}"
              r",\ \ s=\sqrt{1-8z}$", va="top", fontsize=10)
-    add_credit(fig, y=-0.05)
+    add_credit(fig, y=-0.09)
     return fig
 
 
