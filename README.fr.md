@@ -2,6 +2,8 @@
 
 Formule trouvée par une recherche sur GPU, puis démontrée. Dépôt `new-theorem-1-over-pi-minus-3`, anciennement `gpu-pcf-conjectures` (renommé le 5 décembre 2026 ; les anciens liens redirigent ici).
 
+Site web, avec une démonstration interactive de la convergence : [maher75017.github.io](https://maher75017.github.io).
+
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
 DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.1.0 (démonstration de A½) : [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (démonstration de A) : [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1 : [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0 : [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
