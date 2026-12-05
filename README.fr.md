@@ -2,7 +2,7 @@
 
 Formule trouvée par une recherche sur GPU, puis démontrée. Dépôt `new-theorem-1-over-pi-minus-3`, anciennement `gpu-pcf-conjectures` (renommé le 5 décembre 2026 ; les anciens liens redirigent ici).
 
-Site web, avec une démonstration interactive de la convergence : [maher75017.github.io](https://maher75017.github.io).
+Site web, avec un curseur interactif qui montre la convergence : [maher75017.github.io](https://maher75017.github.io).
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
