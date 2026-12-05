@@ -113,8 +113,8 @@ Negative results are part of the record: no "Apéry-like" balanced degree-5 form
 ## Reproduce
 
 ```sh
-python3 verifier_formules.py                                  # the three formulas, ~1 s
-python3 verifier_famille.py                                   # the family behind B and B', < 1 s
+python3 verifier_formules.py     # the three formulas, ~1 s
+python3 verifier_famille.py      # the family behind B and B', < 1 s
 cd proof
 python3 check_identities.py      # exact identities of the proof (SymPy), minutes
 python3 check_series.py          # exact series, n <= 44
@@ -123,12 +123,13 @@ python3 check_numerics.py        # branches and constants (scipy, mpmath)
 python3 check_A_half.py          # proof of A-half (SymPy), ~10 s
 cd ..
 cd search
-nvcc -O3 -arch=native -o cf cf.cu && ./cf && python3 verif.py hits.txt   # run 1 (GPU)
-python3 combi.py 10 20 10 8                                   # run 5 (multi-core CPU)
-python3 famille.py 80 160 80 64                               # run 6 (~8 GB RAM)
+# run 1 (GPU)
+nvcc -O3 -arch=native -o cf cf.cu && ./cf && python3 verif.py hits.txt
+python3 combi.py 10 20 10 8      # run 5 (multi-core CPU)
+python3 famille.py 80 160 80 64  # run 6 (~8 GB RAM)
 pip install "psycopg[binary]" psycopg2-binary sqlalchemy gmpy2 sympy mpmath
 pip install --no-deps git+https://github.com/RamanujanMachine/LIReC.git
-python3 check_lirec.py                                        # database check
+python3 check_lirec.py           # database check
 ```
 Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messages are in French.
 
